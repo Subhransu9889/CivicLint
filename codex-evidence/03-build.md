@@ -13,3 +13,5 @@ Following approval to advance, connected the landing page and source notice to /
 ## Landing page refinement · 8 December 2026
 
 Updated the hero typography, added a source-notice link alongside the preflight action, and replaced the static guide cards with a keyboard-operable feature picker. Each selection pairs a concrete example with its destination. The shared footer now includes navigation and guest privacy information. Motion animates the selected preview and honors the system reduced-motion preference.
+
+The shared footer now pairs an oversized two-tone wordmark with a tilted guest privacy note. Its three navigation links form a single row on desktop and stack on narrow screens. The styling uses CSS and existing Geist fonts and Lucide icons.

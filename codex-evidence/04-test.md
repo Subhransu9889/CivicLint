@@ -20,3 +20,5 @@ Lint, typecheck and production build passed. Vitest passed 36 tests, including t
 ## Landing page refinement · 8 December 2026
 
 Lint, type checking, production build and 36 unit tests passed. All six Playwright checks passed in desktop and emulated mobile Chrome. The new tests exercise arrow-key selection, feature and footer navigation, horizontal reflow, and actual preview animation starts with normal and reduced-motion preferences.
+
+After the footer redesign, lint, the production build with TypeScript checks, 36 unit tests and all six desktop/mobile Chrome end-to-end tests passed.
