@@ -1,0 +1,22 @@
+{
+  "title": "Riverbend Civic Fellowship",
+  "version": "riverbend-sample-v1",
+  "fictional": true,
+  "pages": [
+    {
+      "number": 1,
+      "heading": "Application requirements",
+      "paragraphs": [
+        "Undergraduate applicants must have an aggregate score of at least 70 percent.",
+        "Applications must be submitted before 17:00 India Standard Time on 15 March 2027."
+      ]
+    },
+    {
+      "number": 2,
+      "heading": "Joining documents",
+      "paragraphs": [
+        "Selected fellows must present their original transcript at joining."
+      ]
+    }
+  ]
+}

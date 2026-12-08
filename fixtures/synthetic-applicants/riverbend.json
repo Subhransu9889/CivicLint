@@ -1,0 +1,27 @@
+[
+  {
+    "label": "Below threshold",
+    "facts": {
+      "route": "undergraduate",
+      "marksPercent": 69
+    },
+    "application": ["FAIL", "UNKNOWN", "NOT_APPLICABLE"]
+  },
+  {
+    "label": "Exact threshold",
+    "facts": {
+      "route": "undergraduate",
+      "marksPercent": 70,
+      "submittedAt": "2027-03-15T11:29:59Z"
+    },
+    "application": ["PASS", "PASS", "NOT_APPLICABLE"]
+  },
+  {
+    "label": "Graduate at cutoff",
+    "facts": {
+      "route": "graduate",
+      "submittedAt": "2027-03-15T11:30:00Z"
+    },
+    "application": ["NOT_APPLICABLE", "FAIL", "NOT_APPLICABLE"]
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "ELG-001",
+    "noticeVersion": "riverbend-sample-v1",
+    "category": "eligibility",
+    "severity": "mandatory",
+    "stage": "application",
+    "evidence": {
+      "page": 1,
+      "quote": "Undergraduate applicants must have an aggregate score of at least 70 percent."
+    },
+    "review": "confirmed",
+    "interpretation": {
+      "status": "supported",
+      "logic": {
+        "op": "if_then",
+        "condition": {
+          "op": "equals",
+          "field": "route",
+          "value": "undergraduate"
+        },
+        "consequence": {
+          "op": "gte",
+          "field": "marksPercent",
+          "value": 70
+        }
+      }
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "DUE-001",
+    "noticeVersion": "riverbend-sample-v1",
+    "category": "deadline",
+    "severity": "mandatory",
+    "stage": "application",
+    "evidence": {
+      "page": 1,
+      "quote": "Applications must be submitted before 17:00 India Standard Time on 15 March 2027."
+    },
+    "review": "confirmed",
+    "interpretation": {
+      "status": "supported",
+      "logic": {
+        "op": "before",
+        "field": "submittedAt",
+        "value": "2027-03-15T17:00:00+05:30"
+      }
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "DOC-001",
+    "noticeVersion": "riverbend-sample-v1",
+    "category": "document",
+    "severity": "mandatory",
+    "stage": "joining",
+    "evidence": {
+      "page": 2,
+      "quote": "Selected fellows must present their original transcript at joining."
+    },
+    "review": "confirmed",
+    "interpretation": {
+      "status": "supported",
+      "logic": {
+        "op": "exists",
+        "field": "hasTranscript"
+      }
+    }
+  }
+]

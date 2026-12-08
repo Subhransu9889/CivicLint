@@ -1,0 +1,165 @@
+.workspace {
+  padding-block: 48px;
+  max-width: 1100px;
+}
+.workspace h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+.work-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-block: 32px;
+  align-items: start;
+}
+.workspace h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.45rem;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+.workspace h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0.4rem 0;
+}
+.run-status {
+  background: #e7efe8;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+.check,
+.profile,
+.report,
+.workspace dialog {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: white;
+  padding: 20px;
+}
+.check + .check {
+  margin-top: 10px;
+}
+.check-head,
+.evidence-head,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.outcome {
+  font-size: 0.8rem;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #edf0ef;
+  color: #35453b;
+}
+.FAIL {
+  color: #822e1f;
+  background: #faebe4;
+}
+.UNKNOWN {
+  color: #644910;
+  background: #faf1d7;
+}
+.PASS {
+  color: var(--color-forest);
+  background: var(--color-mint);
+}
+.actions {
+  margin-top: 16px;
+  justify-content: flex-start;
+  gap: 24px;
+  color: var(--color-emerald);
+  font-weight: 550;
+  font-size: 0.9rem;
+}
+.actions a,
+.report summary {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.text-action {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.workspace button,
+.workspace summary {
+  cursor: pointer;
+}
+.workspace :is(button, input, select, summary):focus-visible {
+  outline: 3px solid var(--color-emerald);
+  outline-offset: 3px;
+}
+.profile label {
+  display: block;
+  margin: 16px 0 4px;
+  font-weight: 550;
+}
+.profile input,
+.profile select {
+  display: block;
+  background: white;
+  color: var(--color-ink);
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid #89998c;
+  border-radius: 6px;
+  padding: 8px;
+}
+.profile fieldset {
+  min-width: 0;
+  margin-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+.profile legend {
+  font-weight: 650;
+  padding-right: 8px;
+}
+.workspace small {
+  display: block;
+  color: #46574c;
+  line-height: 1.45;
+  margin-top: 6px;
+}
+.workspace dialog {
+  margin: auto;
+  width: min(90%, 520px);
+  max-height: 85dvh;
+  overflow: auto;
+  background: #fffef8;
+}
+.workspace dialog::backdrop {
+  background: #10251e88;
+}
+.workspace dialog p,
+.report p,
+.report li,
+.report summary {
+  margin: 12px 0;
+}
+.report li {
+  list-style: disc;
+  margin-left: 20px;
+}
+@media (max-width: 760px) {
+  .work-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workspace dialog {
+    margin: auto auto 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 12px 12px 0 0;
+  }
+  .workspace {
+    padding-block: 32px;
+  }
+}
