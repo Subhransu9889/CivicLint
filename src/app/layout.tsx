@@ -25,6 +25,7 @@ export default function Layout({
             CivicLint
           </Link>
           <nav aria-label="Main navigation">
+            <Link href="/account">Account</Link>
             <Link href="/#guide">Field guide</Link>
             <Link className="outline" href="/sample">
               Sample notice <ArrowUpRight size={16} />

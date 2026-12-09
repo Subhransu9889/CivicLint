@@ -28,3 +28,11 @@ After building, run the desktop and mobile browser checks with `npx playwright i
 The rules and applicant facts pass through Zod before evaluation. The evaluator receives the stage explicitly and uses the timestamp supplied in facts. The fictional documents, expected rules and applicants live under `fixtures/`. The issuer makes final decisions in a real application.
 
 See the [implementation plan](docs/implementation-plan.md), [architecture](docs/architecture.md) and [build evidence](codex-evidence/03-build.md).
+
+## Email accounts
+
+Install dependencies with Node 24 and npm. Copy the three keys in `.env.example` into `.env.local`. Set DATABASE_URL to your development PostgreSQL connection string (a Neon pooled URL with SSL works), BETTER_AUTH_URL to the exact browser origin, and BETTER_AUTH_SECRET to a persistent random secret of at least 32 characters. Generate a secret locally with `openssl rand -base64 32`. Use HTTPS outside local development.
+
+Review the SQL under `drizzle/`, then run `npm run db:migrate` against your development database and restart the app. Open **Account** to create an account, sign in, or sign out. Better Auth stores credentials and sessions in PostgreSQL. The guest sample remains accessible with accounts unconfigured. Signing in does not save guest sample edits.
+
+To exercise the account browser suite, use a disposable, migrated database with the same three environment variables, set BETTER_AUTH_URL to http://127.0.0.1:41937, build the app and run `AUTH_E2E=1 npm run test:e2e`. The tests create synthetic accounts on that database.

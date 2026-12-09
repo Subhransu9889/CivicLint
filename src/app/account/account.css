@@ -1,0 +1,36 @@
+.account-shell {
+  max-width: 32rem;
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+.account-shell h1 {
+  font-size: clamp(2.75rem, 6vw, 4rem);
+}
+.account-form,
+.account-form label {
+  display: grid;
+  gap: 8px;
+}
+.account-form {
+  gap: 18px;
+}
+.account-form input {
+  border: 1px solid #87988b;
+  border-radius: 8px;
+  background: white;
+  padding: 12px;
+}
+.account-form a {
+  color: var(--color-emerald);
+  text-decoration: underline;
+}
+.account-shell button {
+  cursor: pointer;
+  margin-top: 8px;
+}
+.account-shell :is(button, input):focus-visible {
+  outline: 3px solid var(--color-emerald);
+  outline-offset: 3px;
+}
+.account-shell button:disabled {
+  opacity: 0.65;
+}
