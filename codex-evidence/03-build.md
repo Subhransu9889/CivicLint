@@ -47,3 +47,7 @@ Added revision-checked, private plain-text downloads for readiness reports, docu
 ### Pull-request checks
 
 Added a GitHub Actions workflow for locked dependency installation, lint, type generation and checking, Vitest, migrations, a production build and the full Playwright suite with authenticated tests enabled. The job uses a loopback-only PostgreSQL service and generates its session secret per run.
+
+### Saved reviews dashboard
+
+Added deadline and preflight summaries and a direct link to each application's checks. The dashboard query projects dates, run freshness and outcome counts without transferring source pages, applicant answers or revision histories.

@@ -4,8 +4,10 @@ import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import {
   evaluateSaved,
+  savedEngineVersion,
   requestedFacts,
 } from "../../features/preflight-engine/saved";
+import { dashboardDeadline } from "../../features/preflight-engine/dashboard";
 import type { Facts } from "../../schemas/requirement";
 import { database } from "../../db";
 import { applications, sourcePages } from "../../db/schema/applications";
@@ -13,16 +15,40 @@ import { checkReview, saveSchema } from "../../schemas/workspace";
 
 const owned = (owner: string, id: string) =>
   and(eq(applications.ownerId, owner), eq(applications.id, id));
-export function listWorkspaces(owner: string) {
-  return database()
+export async function listWorkspaces(owner: string) {
+  const rows = await database()
     .select({
       id: applications.id,
       title: applications.title,
       updatedAt: applications.updatedAt,
+      runState: sql<"missing" | "stale" | "current">`case
+        when ${applications.latestRun} is null then 'missing'
+        when ${applications.latestRun}->>'revision' = ${applications.revision}::text
+          and ${applications.latestRun}->>'engine' = ${savedEngineVersion}
+          and ${applications.latestRun}->>'noticeVersion' = ${applications.noticeVersion}
+          then 'current'
+        else 'stale' end`,
+      failed: sql<number | null>`jsonb_array_length(jsonb_path_query_array(${applications.latestRun},
+        '$.results[*] ? (@.severity == "mandatory" && @.outcome == "FAIL")'))`,
+      unknown: sql<number | null>`jsonb_array_length(jsonb_path_query_array(${applications.latestRun},
+        '$.results[*] ? (@.severity == "mandatory" && @.outcome == "UNKNOWN")'))`,
+      checks: sql<number | null>`jsonb_array_length(${applications.latestRun}->'results')`,
+      cutoffs: sql<(string | null)[]>`array(
+        select case when entry->>'matched' = 'true' and rule->>'review' = 'confirmed'
+          and rule->>'severity' = 'mandatory'
+          and rule#>>'{interpretation,status}' = 'supported'
+          and rule#>>'{interpretation,logic,op}' = 'before'
+          then rule#>>'{interpretation,logic,value}' end
+        from jsonb_array_elements(${applications.review}->'entries') entry
+        cross join lateral (select entry->'current' as rule) current_rule
+        where rule->>'category' = 'deadline' and rule->>'stage' = 'application'
+      )`,
     })
     .from(applications)
     .where(eq(applications.ownerId, owner))
     .orderBy(desc(applications.updatedAt), asc(applications.id));
+  const asOf = Date.now();
+  return rows.map(({ cutoffs, ...row }) => ({ ...row, deadline: dashboardDeadline(cutoffs, asOf) }));
 }
 
 async function noticePages(owner: string, id: string) {

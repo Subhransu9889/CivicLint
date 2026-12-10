@@ -67,7 +67,9 @@ test("save, resume, isolate revisions and delete an owned review", async ({
   await account(page.request, origin, credentials);
   await page.goto("/account");
   await page.getByRole("link", { name: "Saved reviews", exact: true }).click();
-  await page.getByRole("link", { name: "riverbend.pdf" }).click();
+  await expect(page.getByText("Preflight has not been run")).toBeVisible();
+  await expect(page.getByText(/2027-03-15 17:00:00 UTC\+05:30/)).toBeVisible();
+  await page.getByRole("link", { name: "riverbend.pdf", exact: true }).click();
   await expect(page).toHaveURL(/\/applications\/[a-f0-9-]+$/);
   const savedURL = page.url();
   await page.reload();
@@ -229,6 +231,11 @@ test("save, resume, isolate revisions and delete an owned review", async ({
   ).toBe(409);
   await page.reload();
   await expect(page.getByText(/3 proposals · 2 confirmed/)).toBeVisible();
+  await page.goto("/dashboard");
+  await expect(
+    page.getByText("Previous results are stale. Rerun preflight."),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "riverbend.pdf", exact: true }).click();
   for (const rev of [2, 3])
     expect((await page.request.get(exportUrl(rev))).status()).toBe(409);
   await page
@@ -247,6 +254,13 @@ test("save, resume, isolate revisions and delete an owned review", async ({
     await readDownload("Download readiness report", "civiclint-r4-report.txt"),
   ).toContain("REQ-002 · FAIL");
   expect((await page.request.get(exportUrl(2))).status()).toBe(409);
+  await page.goto("/dashboard");
+  await expect(
+    page.getByText("Mandatory checks · 1 failed · 1 unresolved"),
+  ).toBeVisible();
+  await page
+    .getByRole("link", { name: "Open preflight for riverbend.pdf" })
+    .click();
   await page.getByRole("link", { name: "Back to saved review" }).click();
   await page.getByRole("button", { name: "Delete review" }).click();
   await page.getByRole("button", { name: "Confirm deletion" }).click();

@@ -49,7 +49,7 @@ The browser reads the file locally. Opening another file or reloading clears the
 
 With accounts configured and the development database migrated, open **Import a notice**, start the requirement review and choose **Save review**. If you started as a guest, use the sign-in link in a new tab and return to the original tab. Saving sends the filename, extracted public source pages, source fingerprint, review proposals and revision history to your account. The original PDF stays on your device.
 
-Open **Account → Saved reviews** after signing back in. Choose a notice, follow a citation, make an edit and select **Save changes**. If another tab saved first, open the latest saved review before editing again. **Delete review** asks for confirmation and removes the workspace and its stored source pages.
+Open **Account → Saved reviews** after signing back in. Each dashboard card shows the reviewed application cutoff when available and the latest preflight status. A stale run prompts a rerun. Current runs show failed and unresolved mandatory check counts. Choose a notice, follow a citation, make an edit and select **Save changes**. If another tab saved first, open the latest saved review before editing again. **Delete review** asks for confirmation and removes the workspace and its stored source pages.
 
 Apply the reviewed migrations through `npm run db:migrate` using your development database's direct connection (`DATABASE_URL_UNPOOLED`). Migration 0002 adds the latest preflight snapshot to a saved review. Existing reviews start with no saved answers or run.
 

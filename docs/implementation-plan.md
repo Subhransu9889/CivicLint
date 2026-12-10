@@ -81,3 +81,7 @@ Generate reports and checklists from one owner-scoped read of the latest review 
 ### Pull-request CI
 
 Run the existing quality gates and full browser suite in one read-only GitHub Actions job so the tests exercise the same build and migrated disposable database. Use a single browser worker to avoid synthetic account journeys competing for the same loopback auth rate limit. Use the locked Playwright dependency to install Chromium for Linux.
+
+### Saved reviews dashboard
+
+Read summary fields in a single owner-scoped query. Use a cutoff only when all recorded application deadline clauses identify the same mandatory, confirmed, directly supported instant. Show the recorded offset, compare the exact boundary at request time, and direct applicants to the review when deadlines need interpretation. Show mandatory outcome counts only for the current workspace revision, notice and engine.

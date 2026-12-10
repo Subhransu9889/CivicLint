@@ -61,3 +61,7 @@ Lint, typecheck, the production build and all 55 Vitest tests passed. All six de
 ### Pull-request CI rehearsal
 
 From a fresh archive of tracked files, ran npm ci offline, lint, typecheck and Vitest (55 passed). Applied the migrations to a new local PostgreSQL cluster, built the production app and ran the entire Playwright suite with authenticated checks enabled, one worker and focused tests forbidden. All 22 passed. The cluster was stopped after verification. See the automation evidence for differences from the GitHub runner.
+
+### Saved reviews dashboard
+
+Lint, typecheck, production build and all 57 Vitest tests passed. Deadline tests cover exact boundaries, equivalent instants with different offsets, missing clauses and conflicting or unresolved dates. Both authenticated desktop/mobile Playwright journeys passed against disposable PostgreSQL, including the missing-run state, current failed/unresolved counts, stale results, direct preflight navigation and account isolation. The first browser run exposed an ambiguous filename locator after adding the preflight link. Matching the review link's exact accessible name fixed the test.
