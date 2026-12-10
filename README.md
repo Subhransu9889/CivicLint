@@ -1,6 +1,6 @@
 # CivicLint
 
-CivicLint helps students trace application requirements to their source notice. This foundation includes a public landing page, a fictional two-page fellowship notice and a deterministic rule engine with labeled fixtures.
+CivicLint helps applicants and the people supporting them trace application requirements to their source notice. This foundation includes a public landing page, a fictional two-page fellowship notice and a deterministic rule engine with labeled fixtures.
 
 ## Run locally
 

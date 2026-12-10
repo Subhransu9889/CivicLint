@@ -27,3 +27,7 @@ Added the shared proposal compiler, evidence verifier, local candidate search an
 ## Owner-scoped save and resume · 9 December 2026
 
 Implemented the account dashboard, explicit review save, resume and deletion with a generated and reviewed additive Drizzle migration. The server checks a database-backed session and owner for each private read and mutation. The original PDF remains local. Save controls disclose the public notice text and review data sent to the account. Older tabs receive a revision conflict instead of overwriting the newer review.
+
+### Applicant-facing landing page
+
+Replaced the graduate-specific footer and academic hero example with inclusive copy and the sample's cited deadline. Added a three-step PDF review walkthrough and keyboard-operable questions covering file support, privacy, guest access and eligibility decisions.

@@ -28,7 +28,7 @@ const features = [
     icon: SlidersHorizontal,
     heading: "See what changes the result.",
     description:
-      "Adjust the fictional undergraduate’s aggregate and rerun the same rule.",
+      "Change the score in the fictional fellowship application and rerun its academic check.",
     detail: "69% falls below the minimum. At 70%, the academic check passes.",
     reference: "ELG-001 · Undergraduate route",
     href: "/sample/preflight",
@@ -76,7 +76,7 @@ export default function Features() {
         <p className="eyebrow">
           <span className="line" /> Field guide
         </p>
-        <h2>Inside the guest preflight.</h2>
+        <h2>Explore the sample application.</h2>
         <div className="feature-grid">
           <fieldset className="feature-picker">
             <legend className="sr-only">Choose a feature to explore</legend>

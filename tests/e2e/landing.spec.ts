@@ -46,3 +46,13 @@ for (const preference of ["no-preference", "reduce"] as const) {
     ).toBe(true);
   });
 }
+
+test("public notice guidance opens from the keyboard", async ({ page }) => {
+  await page.goto("/");
+  const question = page.getByText("Which files can I use?", { exact: true });
+  await question.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByText(/Choose a public notice in PDF format/)).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(page.getByText(/Choose a public notice in PDF format/)).toBeHidden();
+});

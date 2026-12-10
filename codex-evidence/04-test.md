@@ -41,3 +41,7 @@ Ran `npm test -- tests/evals --reporter=verbose --disableConsoleIntercept` again
 Generated and inspected the additive SQL for applications and source pages, then applied the migrations to disposable loopback PostgreSQL. Lint, typecheck, production build and 53 Vitest tests passed. The final production Playwright run passed all 18 tests across desktop and emulated mobile Chrome.
 
 The new journey saved a confirmed proposal, signed out and back in, loaded the dashboard and restored the review history. It verified guest rejection, absence from another account's dashboard, denial of foreign reads, updates and deletion, expired database session rejection, a subsequent owner save, stale update/delete conflicts and confirmed deletion. Earlier runs exposed a reload racing client navigation, shared loopback auth rate limits, and a test fixture writing local wall time into a UTC session expiry column. The checks now wait for navigation, honor the advertised retry delay and set expiry explicitly in UTC. Hosted Neon migration and deployment were outside this test run.
+
+### Inclusive landing page
+
+Lint, typecheck, all 53 Vitest tests and the optimized production build passed. The bundled Playwright browser revision was unavailable. Using installed Chrome, all 16 desktop/mobile checks in landing.spec.ts, guest.spec.ts and import.spec.ts passed, including opening and closing the file guidance with Enter.

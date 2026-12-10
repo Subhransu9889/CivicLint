@@ -7,7 +7,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "CivicLint · Application field guide",
-  description: "Trace application requirements back to the notice.",
+  description: "Review public notices, trace requirements to their source, and explore eligibility and document checks with a free guest sample.",
 };
 
 export default function Layout({
@@ -40,7 +40,7 @@ export default function Layout({
                 Civic<span>Lint</span>
               </Link>
               <p>
-                An application field guide for students and recent graduates.
+                A field guide for anyone navigating application paperwork.
               </p>
             </div>
             <aside className="footer-note" aria-labelledby="privacy-heading">

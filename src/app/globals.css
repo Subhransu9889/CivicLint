@@ -485,3 +485,59 @@ figcaption strong {
     gap: 8px;
   }
 }
+
+.workflow {
+  padding-block: clamp(36px, 5vw, 64px);
+  background: var(--color-forest);
+  color: white;
+}
+.workflow h2, .landing-questions h2 {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 550;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+.workflow-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 32px;
+}
+.workflow-steps li {
+  border-top: 1px solid #526e60;
+  padding-top: 20px;
+}
+.workflow-steps svg { color: var(--color-mint); }
+.workflow-steps h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 14px 0 6px;
+}
+.workflow-steps p { color: #d2dfd5; max-width: 36ch; }
+.landing-questions {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 32px;
+  padding-block: clamp(48px, 7vw, 88px);
+}
+.landing-questions details { border-bottom: 1px solid #bacbbd; }
+.landing-questions summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.landing-questions summary::-webkit-details-marker { display: none; }
+.landing-questions summary:focus-visible {
+  outline: 3px solid var(--color-emerald);
+  outline-offset: 2px;
+}
+.landing-questions details[open] svg { transform: rotate(45deg); }
+.landing-questions details p { padding: 0 4px 20px; color: #46574c; }
+@media (max-width: 760px) {
+  .workflow-steps, .landing-questions { grid-template-columns: 1fr; }
+  .workflow-steps p { max-width: 55ch; }
+}

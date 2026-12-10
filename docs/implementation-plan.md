@@ -61,3 +61,7 @@ The internal server-only adapter uses the Responses endpoint, a strict JSON Sche
 An application stores one private reviewed notice version, the review snapshot and a revision counter. Its immutable numbered source pages are scoped to that application. A single JSONB snapshot preserves the compiler/schema versions, original rule proposals, corrections, confirmations and unresolved questions as edited together. This slice deliberately avoids a shared cross-account source cache. The import route only transmits the notice when a signed-in reviewer chooses Save. An owner-scoped index supports the dashboard without loading source text.
 
 Creation inserts the application and pages in one transaction. Subsequent saves validate rules against the stored source, preserve earlier history and update the expected revision atomically. Delete checks the revision and cascades to source pages. The server obtains ownership from Better Auth for every workspace operation. The next slice can attach confirmed applicant facts and revision-bound preflight runs to the application ID. Source text supplied by the importer is not an independently authenticated copy of an issuer's document.
+
+### Public landing page
+
+Describe the notice review workflow for applicants and people helping them. Use the fictional fellowship for interactive preflight examples. Keep custom PDF review and sample preflight as separate entry points so visitors can tell which checks they can run.
