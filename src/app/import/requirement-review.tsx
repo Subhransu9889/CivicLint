@@ -10,7 +10,7 @@ import {
   type ReviewEntry,
 } from "@/features/requirement-compiler/compile";
 import { localDraft, sampleHash } from "@/features/requirement-compiler/local";
-import type { Logic } from "@/schemas/requirement";
+import { confirmationFor, type Logic } from "@/schemas/requirement";
 
 function describe(rule: Logic): string {
   switch (rule.op) {
@@ -53,7 +53,7 @@ function RuleEditor({
   const [editing, setEditing] = useState(false);
   const [error, setError] = useState("");
   const rule = entry.current;
-  const supported = rule.interpretation.status === "supported";
+  const confirmation = confirmationFor(rule);
   return (
     <li className="space-y-3 rounded-xl border border-border bg-white p-5">
       <h3 className="font-semibold">
@@ -61,7 +61,11 @@ function RuleEditor({
       </h3>
       <p>
         {rule.stage} · {rule.severity} ·{" "}
-        {rule.review === "confirmed" ? "Confirmed by you" : "Needs review"}
+        {rule.review === "source_confirmed"
+          ? "Source wording confirmed"
+          : rule.review === "confirmed"
+            ? "Confirmed by you"
+            : "Needs review"}
       </p>
       <blockquote className="border-l-2 border-emerald pl-3">
         {rule.evidence.quote}
@@ -75,7 +79,9 @@ function RuleEditor({
       <p>
         {rule.interpretation.status === "supported"
           ? describe(rule.interpretation.logic)
-          : rule.interpretation.reason}
+          : rule.review === "source_confirmed"
+            ? "This instruction is available with its citation. Following it requires a manual check."
+            : rule.interpretation.reason}
       </p>
       <div className="flex flex-wrap gap-2">
         <button
@@ -88,14 +94,16 @@ function RuleEditor({
           {editing ? "Cancel edit" : "Edit requirement"}
         </button>
         {!editing &&
-          supported &&
+          confirmation &&
           entry.matched &&
-          rule.review !== "confirmed" && (
+          rule.review === "needs_review" && (
             <button
               className={button}
               onClick={() => onChange(review(notice, entry, rule, "confirmed"))}
             >
-              Confirm interpretation
+              {confirmation === "source_confirmed"
+                ? "Confirm submission wording"
+                : "Confirm interpretation"}
             </button>
           )}
       </div>
@@ -273,7 +281,11 @@ export function RequirementReview({
               batch.entries.filter((e) => e.current.review === "confirmed")
                 .length
             }{" "}
-            confirmed
+            confirmed interpretations
+            {batch.entries.some(
+              (e) => e.current.review === "source_confirmed",
+            ) &&
+              ` · ${batch.entries.filter((e) => e.current.review === "source_confirmed").length} source-confirmed instructions`}
           </p>
           {batch.concerns.map((text) => (
             <p key={text}>{text}</p>

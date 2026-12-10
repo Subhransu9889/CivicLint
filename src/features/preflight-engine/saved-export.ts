@@ -12,15 +12,20 @@ export function submissionInstructions(entries: ReviewedRule[]) {
     .filter(
       ({ matched, current }) =>
         matched &&
-        current.review === "confirmed" &&
+        current.review !== "needs_review" &&
         current.category === "submission",
     )
-    .map(citation);
+    .map(
+      (entry) =>
+        `${entry.current.stage === "joining" ? "At joining" : "At application"} · ${citation(entry)}`,
+    );
 }
 
 export function emailDraft(title: string, entries: ReviewedRule[]) {
   const subject = title.replace(/[\r\n]+/g, " ");
-  const body = submissionInstructions(entries).length
+  const body = submissionInstructions(
+    entries.filter((entry) => entry.current.stage === "application"),
+  ).length
     ? "I am writing about my application.\n\n[Add your message here.]"
     : "I am preparing my application. Could you confirm where and how I should submit it?";
   return `To: \nSubject: Application enquiry — ${subject}\n\nDear selection team,\n\n${body}\n\nThank you,\n[Your name]`;

@@ -1,5 +1,9 @@
 import { z } from "zod";
-import { requirementSchema, type Requirement } from "../../schemas/requirement";
+import {
+  confirmationFor,
+  requirementSchema,
+  type Requirement,
+} from "../../schemas/requirement";
 import type { ParsedNotice } from "../document-parser/intake";
 import { evidenceMatches } from "../evidence-verifier/verify";
 
@@ -115,9 +119,10 @@ export function review(
       throw new Error(
         "The quotation must match the cited page before confirmation.",
       );
-    if (current.interpretation.status !== "supported")
+    const confirmation = confirmationFor(current);
+    if (!confirmation)
       throw new Error("The interpretation still needs review.");
-    current.review = "confirmed";
+    current.review = confirmation;
   }
   return {
     ...entry,

@@ -103,7 +103,7 @@ export const requirementSchema = z.strictObject({
       .max(2000)
       .refine((text) => text.trim().length > 0, "Missing source quote"),
   }),
-  review: z.enum(["confirmed", "needs_review"]),
+  review: z.enum(["confirmed", "source_confirmed", "needs_review"]),
   interpretation: z.discriminatedUnion("status", [
     z.strictObject({ status: z.literal("supported"), logic: logicSchema }),
     z.strictObject({
@@ -113,3 +113,8 @@ export const requirementSchema = z.strictObject({
   ]),
 });
 export type Requirement = z.infer<typeof requirementSchema>;
+
+export function confirmationFor(rule: Requirement) {
+  if (rule.interpretation.status === "supported") return "confirmed";
+  return rule.category === "submission" ? "source_confirmed" : null;
+}

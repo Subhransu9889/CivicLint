@@ -66,7 +66,7 @@ export function evaluateRequirement(
   facts: Facts,
   stage: Requirement["stage"],
 ): Result {
-  if (rule.review !== "confirmed")
+  if (rule.review === "needs_review")
     return {
       outcome: "UNKNOWN",
       reason: "Source interpretation needs review.",
@@ -75,6 +75,12 @@ export function evaluateRequirement(
     return {
       outcome: "NOT_APPLICABLE",
       reason: "Applies at the " + rule.stage + " stage.",
+    };
+  if (rule.review === "source_confirmed")
+    return {
+      outcome: "UNKNOWN",
+      reason:
+        "Submission wording confirmed. Check manually that you followed the instruction.",
     };
   if (rule.interpretation.status === "unsupported")
     return { outcome: "UNKNOWN", reason: rule.interpretation.reason };

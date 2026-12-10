@@ -85,3 +85,7 @@ Run the existing quality gates and full browser suite in one read-only GitHub Ac
 ### Saved reviews dashboard
 
 Read summary fields in a single owner-scoped query. Use a cutoff only when all recorded application deadline clauses identify the same mandatory, confirmed, directly supported instant. Show the recorded offset, compare the exact boundary at request time, and direct applicants to the review when deadlines need interpretation. Show mandatory outcome counts only for the current workspace revision, notice and engine.
+
+### Submission wording review
+
+Keep human confirmation of a source passage separate from confirmation of executable rule logic. Only a matched submission clause with unsupported logic can receive the source-only review state. Reuse the existing revision history, recheck citations on save and show the stage with each instruction. For the applicable stage, compliance remains unknown until a supported check exists.

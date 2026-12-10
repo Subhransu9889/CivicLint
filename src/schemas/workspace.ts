@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { requirementSchema } from "./requirement";
+import { confirmationFor, requirementSchema } from "./requirement";
 import { limits } from "../features/document-parser/intake";
 import { evidenceMatches } from "../features/evidence-verifier/verify";
 
@@ -75,14 +75,15 @@ export function checkReview(
       if (r.id !== e.original.id || r.noticeVersion !== notice.hash)
         return null;
       if (
-        r.review === "confirmed" &&
-        (r.interpretation.status !== "supported" || !evidenceMatches(notice, r))
+        r.review !== "needs_review" &&
+        (r.review !== confirmationFor(r) || !evidenceMatches(notice, r))
       )
         return null;
     }
     if (
       e.history.some(
-        (h) => (h.action === "confirmed") !== (h.rule.review === "confirmed"),
+        (h) =>
+          (h.action === "confirmed") !== (h.rule.review !== "needs_review"),
       )
     )
       return null;

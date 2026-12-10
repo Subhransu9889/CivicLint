@@ -64,3 +64,7 @@ Open **Try guest preflight** and scroll to **Take your results with you**. The p
 Open **Applicant facts and preflight**, save a run, then choose a file under **Download your application files**. The readiness report lists failed and unresolved checks first with page citations and source coverage warnings. The checklist groups confirmed documents by application or joining stage and lists proposed document rules separately for review. Check the cited submission instructions before entering a recipient in the email draft. Draft edits stay in the tab and reset on reload or rerun.
 
 Each download requires the owner's current session and the matching saved revision. If another tab changes the review, reopen the latest preflight and rerun it as needed. These exports use the existing migration 0002.
+
+### Review submission wording
+
+When a submission clause matches its cited page, choose **Confirm submission wording** to keep the original instructions alongside the editable email draft. Check the category and stage before confirming. The application report retains the quotation and leaves compliance unresolved for manual checking. Editing the clause clears its confirmation. Instructions due at joining are labeled separately, and the draft recipient stays blank until you enter it.

@@ -122,3 +122,58 @@ it("exports source coverage, reviewed document stages and submission evidence", 
     /^To: \nSubject:/,
   );
 });
+
+it("confirms submission wording independently of execution and invalidates it on correction", () => {
+  const quote = "Send the application through the public portal.";
+  const source = { hash: "a".repeat(64), pages: [{ number: 1, text: quote }] };
+  const batch = localDraft(source);
+  const original = batch.entries[0];
+  const confirmed = review(source, original, original.current, "confirmed");
+  batch.entries = [confirmed];
+  expect(confirmed.current.review).toBe("source_confirmed");
+  expect(checkReview(source, batch)?.entries[0].matched).toBe(true);
+  expect(submissionInstructions(batch.entries)).toEqual([
+    expect.stringContaining(quote),
+  ]);
+  expect(
+    evaluateSaved(batch, {}, 1, "2026-12-10T00:00:00Z").results[0],
+  ).toMatchObject({
+    outcome: "UNKNOWN",
+    reason: expect.stringContaining("manually"),
+  });
+  const wrong = { ...source, pages: [{ number: 1, text: "Another passage." }] };
+  expect(checkReview(wrong, batch)).toBeNull();
+  expect(() => review(wrong, original, original.current, "confirmed")).toThrow(
+    /quotation/,
+  );
+  const changed = review(
+    source,
+    confirmed,
+    { ...confirmed.current, stage: "joining" },
+    "corrected",
+  );
+  expect(changed.current.review).toBe("needs_review");
+  expect(submissionInstructions([changed])).toEqual([]);
+  expect(
+    submissionInstructions([
+      review(source, changed, changed.current, "confirmed"),
+    ]),
+  ).toEqual([expect.stringContaining("At joining")]);
+  for (const fake of [
+    { ...confirmed.current, category: "eligibility" as const },
+    { ...confirmed.current, review: "confirmed" as const },
+  ]) {
+    expect(
+      checkReview(source, {
+        ...batch,
+        entries: [
+          {
+            ...confirmed,
+            current: fake,
+            history: [{ ...confirmed.history[0], rule: fake }],
+          },
+        ],
+      }),
+    ).toBeNull();
+  }
+});

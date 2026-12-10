@@ -51,3 +51,7 @@ Added a GitHub Actions workflow for locked dependency installation, lint, type g
 ### Saved reviews dashboard
 
 Added deadline and preflight summaries and a direct link to each application's checks. The dashboard query projects dates, run freshness and outcome counts without transferring source pages, applicant answers or revision histories.
+
+### Source-confirmed submission instructions
+
+Connected non-executable submission clauses from the import inspector through saved review validation, preflight explanations and the email draft's source references. Existing review snapshots remain readable. The reviewed stage is displayed with each quoted instruction.

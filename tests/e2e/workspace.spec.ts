@@ -269,3 +269,58 @@ test("save, resume, isolate revisions and delete an owned review", async ({
     0,
   );
 });
+
+test("save a source-confirmed submission instruction and use it in preflight", async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  test.skip(
+    process.env.AUTH_E2E !== "1",
+    "Requires disposable migrated PostgreSQL.",
+  );
+  test.setTimeout(120_000);
+  await account(page.request, new URL(baseURL!).origin);
+  const quote =
+    "Submit the application through the fictional Northbank portal.";
+  const fixture = await browser.newPage();
+  await fixture.setContent(`<p>${quote}</p>`);
+  const pdf = await fixture.pdf();
+  await fixture.close();
+  await page.goto("/import");
+  await page
+    .getByLabel("Choose a public PDF")
+    .setInputFiles({
+      name: "northbank.pdf",
+      mimeType: "application/pdf",
+      buffer: pdf,
+    });
+  await page.getByRole("button", { name: "Find candidate clauses" }).click();
+  const reviewedQuote = await page.getByRole("region", { name: "Requirement review" }).locator("blockquote").innerText();
+  expect(reviewedQuote).toContain("Submit the application");
+  expect(reviewedQuote).toContain("Northbank portal.");
+  await page
+    .getByRole("button", { name: "Confirm submission wording" })
+    .click();
+  await expect(
+    page.getByText("Source wording confirmed", { exact: false }).first(),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Save review", exact: true }).click();
+  await page.getByRole("link", { name: "Open saved review" }).click();
+  await page
+    .getByRole("link", { name: "Applicant facts and preflight" })
+    .click();
+  await page
+    .getByRole("button", { name: "Save facts and run preflight" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: /REQ-001 · UNKNOWN/ }),
+  ).toBeVisible();
+  const exports = page.getByRole("region", {
+    name: "Download your application files",
+  });
+  await expect(exports).toContainText(`Page 1: “${reviewedQuote}”`);
+  await expect(exports.getByLabel("Editable email draft")).toHaveValue(
+    /^To: \n/,
+  );
+});
