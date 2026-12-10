@@ -43,3 +43,21 @@ See the [architecture](architecture.md) and [Understand evidence](../codex-evide
 ## Milestone 2 review
 
 Guest preflight was implemented and tested on 8 December 2026. The [test evidence](../codex-evidence/04-test.md) records the guest journey and remaining coverage limits. Public PDF intake is the next implementation slice.
+
+## Public PDF intake · 9 December 2026
+
+The public import route uses a fresh local PDF.js module worker for each selected file. A byte-size and signature check precedes full-file reading. The worker reads one page at a time, and the client counts streamed text against an output budget before retaining it. Replacement, navigation away and timeout cancel the active read. The initial limits (8 MiB, 80 pages, 500,000 output characters and 30 seconds) are conservative product defaults. Browser memory use during decompression still depends on PDF.js and the document.
+
+Keep the page numbers, source SHA-256 and page issues with the text as inputs for the next milestone. A page containing text may also contain an image or an unreadable table. The preview therefore reports the number of pages with text and leaves eligibility unevaluated. Requirement compilation with mocked model responses and page-specific quote verification is the next slice.
+
+## Requirement compilation and review · 9 December 2026
+
+The import page supports local English keyword suggestions for arbitrary notices and a curated review for the exact Riverbend PDF hash. Generic suggestions begin with provisional category, mandatory severity, application stage and unsupported logic. A reviewer can change these fields, correct evidence, specify a supported interpretation or add a missed clause. Local history records the initial proposal and subsequent revisions. Evidence comparison uses the cited page, original file hash, Unicode NFC and whitespace normalization. A text match does not establish that the interpretation covers surrounding clauses. Only supported, matched rules offer confirmation. The imported review does not yet power a saved application.
+
+The internal server-only adapter uses the Responses endpoint, a strict JSON Schema derived from the domain grammar, and independent Zod validation before accepting proposals. It bounds input, output tokens and time, makes one request per uncached invocation, and records the returned model. A bounded per-process cache covers pinned model snapshots and includes the notice bytes' hash, serialized page-input digest, compiler version and schema version. Browser review uses zero provider calls. Public live compilation still needs shared quotas, account enforcement, a representative evaluation and approved spend. The transport follows the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) and [Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs).
+
+## Saved notice review · 9 December 2026
+
+An application stores one private reviewed notice version, the review snapshot and a revision counter. Its immutable numbered source pages are scoped to that application. A single JSONB snapshot preserves the compiler/schema versions, original rule proposals, corrections, confirmations and unresolved questions as edited together. This slice deliberately avoids a shared cross-account source cache. The import route only transmits the notice when a signed-in reviewer chooses Save. An owner-scoped index supports the dashboard without loading source text.
+
+Creation inserts the application and pages in one transaction. Subsequent saves validate rules against the stored source, preserve earlier history and update the expected revision atomically. Delete checks the revision and cascades to source pages. The server obtains ownership from Better Auth for every workspace operation. The next slice can attach confirmed applicant facts and revision-bound preflight runs to the application ID. Source text supplied by the importer is not an independently authenticated copy of an issuer's document.

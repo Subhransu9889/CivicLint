@@ -36,3 +36,17 @@ Install dependencies with Node 24 and npm. Copy the three keys in `.env.example`
 Review the SQL under `drizzle/`, then run `npm run db:migrate` against your development database and restart the app. Open **Account** to create an account, sign in, or sign out. Better Auth stores credentials and sessions in PostgreSQL. The guest sample remains accessible with accounts unconfigured. Signing in does not save guest sample edits.
 
 To exercise the account browser suite, use a disposable, migrated database with the same three environment variables, set BETTER_AUTH_URL to http://127.0.0.1:41937, build the app and run `AUTH_E2E=1 npm run test:e2e`. The tests create synthetic accounts on that database.
+
+## Import a public PDF
+
+Choose **Import a notice** on the home page. Select or drop a text-based public PDF, or download the fictional Riverbend PDF on the import page and select it. Inspect each numbered page and compare the text with the original. The source fingerprint identifies the exact file bytes.
+
+The browser reads the file locally. Opening another file or reloading clears the preview. Intake accepts files up to 8 MiB and 80 pages, with a 30-second time limit and a 500,000-character output budget including separators. Blank, image-only, and unreadable pages require manual review. Tables, reading order, images and text recognition errors may need review even when every page contains text. After import, select **Find candidate clauses** to start local review. The exact Riverbend sample instead offers **Review sample proposals**, using its hand-labeled requirements. Open a citation, compare the interpretation with the surrounding page, and confirm or correct it. A correction resets confirmation and preserves the original in review history. You can add a missing clause manually. Imported reviews stay in memory until you explicitly save them. Guest preflight still uses its separate fictional application.
+
+## Save and resume a review
+
+With accounts configured and the development database migrated, open **Import a notice**, start the requirement review and choose **Save review**. If you started as a guest, use the sign-in link in a new tab and return to the original tab. Saving sends the filename, extracted public source pages, source fingerprint, review proposals and revision history to your account. The original PDF stays on your device.
+
+Open **Account → Saved reviews** after signing back in. Choose a notice, follow a citation, make an edit and select **Save changes**. If another tab saved first, open the latest saved review before editing again. **Delete review** asks for confirmation and removes the workspace and its stored source pages.
+
+Apply `drizzle/0001_saved_notice_reviews.sql` through `npm run db:migrate` using your development database's direct connection (`DATABASE_URL_UNPOOLED`). The workspace currently covers the notice review. Applicant facts, attachments and preflight runs are outside this save format.

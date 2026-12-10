@@ -15,3 +15,15 @@ Following approval to advance, connected the landing page and source notice to /
 Updated the hero typography, added a source-notice link alongside the preflight action, and replaced the static guide cards with a keyboard-operable feature picker. Each selection pairs a concrete example with its destination. The shared footer now includes navigation and guest privacy information. Motion animates the selected preview and honors the system reduced-motion preference.
 
 The shared footer now pairs an oversized two-tone wordmark with a tilted guest privacy note. Its three navigation links form a single row on desktop and stack on narrow screens. The styling uses CSS and existing Geist fonts and Lucide icons.
+
+## Public PDF intake · 9 December 2026
+
+Added a public import route linked from the landing page, local file validation, SHA-256 identification, ordered page extraction and a downloadable PDF edition of the fictional Riverbend notice. PDF.js 6.5.438 and its matching worker are bundled with the app. A new selection clears earlier results. The guest preflight continues to use its labeled sample.
+
+## Requirement compilation and review · 9 December 2026
+
+Added the shared proposal compiler, evidence verifier, local candidate search and review UI. Confirmation requires a matched source quote and supported interpretation. Corrections keep the initial proposal and dated local review history. The OpenAI Responses adapter was exercised with mocked HTTP responses only. It has no public route or automatic invocation.
+
+## Owner-scoped save and resume · 9 December 2026
+
+Implemented the account dashboard, explicit review save, resume and deletion with a generated and reviewed additive Drizzle migration. The server checks a database-backed session and owner for each private read and mutation. The original PDF remains local. Save controls disclose the public notice text and review data sent to the account. Older tabs receive a revision conflict instead of overwriting the newer review.

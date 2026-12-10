@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Fictional orchard placement",
+    "pages": [
+      {
+        "number": 1,
+        "text": "Only final-year students may participate.\nAttach a certificate of enrolment.\nInstead of the certificate, a signed registrar letter is acceptable."
+      },
+      {
+        "number": 2,
+        "text": "Submit by 3 June at 12:00 IST.\nThe annual report describes our degree partnerships."
+      }
+    ],
+    "labels": [
+      [1, "Only final-year students may participate."],
+      [1, "Attach a certificate of enrolment."],
+      [
+        1,
+        "Instead of the certificate, a signed registrar letter is acceptable."
+      ],
+      [2, "Submit by 3 June at 12:00 IST."]
+    ]
+  },
+  {
+    "name": "Fictional canal fellowship",
+    "pages": [
+      {
+        "number": 1,
+        "text": "Graduates qualify unless employed full time.\nEnclose a transcript after selection."
+      },
+      {
+        "number": 2,
+        "text": "One reference letter is necessary.\nThe office opens at nine."
+      }
+    ],
+    "labels": [
+      [1, "Graduates qualify unless employed full time."],
+      [1, "Enclose a transcript after selection."],
+      [2, "One reference letter is necessary."]
+    ]
+  }
+]

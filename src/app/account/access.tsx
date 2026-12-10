@@ -35,6 +35,9 @@ export async function Access({
           Signed in as <strong>{session.user.name}</strong>
         </p>
         <p>{session.user.email}</p>
+        <Link className="source-link" href="/dashboard">
+          Saved reviews
+        </Link>
         <SignOut />
       </main>
     );

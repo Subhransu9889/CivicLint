@@ -1,5 +1,5 @@
 import "server-only";
-import { Pool } from "pg";
+import { databasePool } from "@/db";
 import { createAuth } from "./options";
 
 let auth: ReturnType<typeof createAuth> | undefined;
@@ -25,10 +25,6 @@ export function getAuth() {
       "Use an HTTPS account origin or a loopback development address.",
     );
   }
-  auth = createAuth(
-    new Pool({ connectionString: DATABASE_URL, max: 5 }),
-    url.origin,
-    BETTER_AUTH_SECRET,
-  );
+  auth = createAuth(databasePool(), url.origin, BETTER_AUTH_SECRET);
   return auth;
 }

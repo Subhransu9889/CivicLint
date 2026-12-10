@@ -5,3 +5,9 @@
 8 December 2026 · Codex (GPT-6 family, exact identifier unknown) implemented the approved foundation, generated original synthetic fixtures and ran local verification. The sample uses hand-labeled rules and makes zero runtime AI calls.
 
 8 December 2026 · Codex (GPT-6 family, exact identifier unknown) implemented and tested the guest preflight milestone. Runtime verdicts come from the rule evaluator.
+
+9 December 2026 · Codex (GPT-6 family, exact identifier unknown) implemented local PDF intake and exercised the browser and account checks. Intake uses PDF.js without a runtime model call.
+
+9 December 2026 · Codex (GPT-6 family, exact identifier unknown) implemented the compiler, reviewer and evaluation checks. No runtime model was invoked. Integration tests used explicitly synthetic model identifiers.
+
+9 December 2026 · Codex (GPT-6 family, exact identifier unknown) implemented owner-scoped save and resume and exercised local PostgreSQL and browser tests. No runtime model calls were needed.

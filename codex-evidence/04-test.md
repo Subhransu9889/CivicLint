@@ -22,3 +22,22 @@ Lint, typecheck and production build passed. Vitest passed 36 tests, including t
 Lint, type checking, production build and 36 unit tests passed. All six Playwright checks passed in desktop and emulated mobile Chrome. The new tests exercise arrow-key selection, feature and footer navigation, horizontal reflow, and actual preview animation starts with normal and reduced-motion preferences.
 
 After the footer redesign, lint, the production build with TypeScript checks, 36 unit tests and all six desktop/mobile Chrome end-to-end tests passed.
+
+## Public PDF intake and account sessions · 9 December 2026
+
+- `npm run lint`, `npm run typecheck`, `npm test` (38 tests) and `npm run build` passed.
+- Ran `npm run db:migrate` against a fresh disposable loopback PostgreSQL cluster, then `AUTH_E2E=1 PLAYWRIGHT_CHANNEL=chrome npm run test:e2e` against the production build. All 14 desktop and emulated mobile checks passed. Both account journeys exercised registration, reload, sign-out, protected navigation, invalid password and sign-in. The test database was shut down afterward.
+- The import journeys checked page order, content, source hash, reset on reload, image-only and mixed notices, a missing signature, malformed PDF data, excessive file size, timeout and retry. The first suite run found an ambiguous test locator matching both the import alert and the framework route announcer. Scoping the assertion to main content fixed the test.
+- Browser coverage was limited to Chrome. These synthetic fixtures measure functional behavior. Extraction quality on real official notices, complex layouts and non-Latin text still needs evaluation.
+
+## Requirement review · 9 December 2026
+
+Lint, typecheck, production build and 51 Vitest tests passed. All 16 Playwright tests passed across desktop and emulated mobile Chrome against the production build and disposable migrated PostgreSQL database. The review journey confirmed the joining rule, corrected its citation to the wrong page, observed confirmation removal, replaced the PDF and added a missing clause. Integration tests used mocked Responses transport for structured output, refusal, incomplete/invalid output, input budgets and pinned-model caching.
+
+Ran `npm test -- tests/evals --reporter=verbose --disableConsoleIntercept` against two original English synthetic notices held apart from the keyword implementation. The seven labeled clauses include an alternative, exception and document stages. Scoring used exact page and quote against labels. Local search retrieved five of seven labeled clauses (recall 5/7). Five of six suggestions were labeled requirements (precision 5/6), and all six citations matched their source pages. It missed the final-year qualification and one reference-letter requirement, and suggested an informational sentence about degree partnerships. All six proposals remained unresolved with zero automatic passes. These figures describe local retrieval on this small fixture set. Live model accuracy, authentic notice coverage, applicant false-pass rates and semantic interpretation quality remain unmeasured.
+
+## Saved review workspaces · 9 December 2026
+
+Generated and inspected the additive SQL for applications and source pages, then applied the migrations to disposable loopback PostgreSQL. Lint, typecheck, production build and 53 Vitest tests passed. The final production Playwright run passed all 18 tests across desktop and emulated mobile Chrome.
+
+The new journey saved a confirmed proposal, signed out and back in, loaded the dashboard and restored the review history. It verified guest rejection, absence from another account's dashboard, denial of foreign reads, updates and deletion, expired database session rejection, a subsequent owner save, stale update/delete conflicts and confirmed deletion. Earlier runs exposed a reload racing client navigation, shared loopback auth rate limits, and a test fixture writing local wall time into a UTC session expiry column. The checks now wait for navigation, honor the advertised retry delay and set expiry explicitly in UTC. Hosted Neon migration and deployment were outside this test run.

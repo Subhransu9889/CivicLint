@@ -23,11 +23,11 @@ export default function Home() {
             eligibility checks, deadlines, and a document checklist.
           </p>
           <div className="hero-actions">
-            <Link className="cta" href="/sample/preflight">
-              Try guest preflight <ArrowRight size={18} />
+            <Link className="cta" href="/import">
+              Import a notice <ArrowRight size={18} />
             </Link>
-            <Link className="source-link" href="/sample">
-              Read the sample notice
+            <Link className="source-link" href="/sample/preflight">
+              Try guest preflight
             </Link>
           </div>
         </div>

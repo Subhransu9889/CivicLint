@@ -1,0 +1,164 @@
+import { Pool } from "pg";
+import { randomUUID } from "node:crypto";
+import { expect, test, type APIRequestContext } from "@playwright/test";
+
+async function account(
+  request: APIRequestContext,
+  origin: string,
+  existing?: { email: string; password: string; name: string },
+) {
+  const data = existing ?? {
+    email: `review-${randomUUID()}@example.test`,
+    password: randomUUID(),
+    name: "Synthetic Reviewer",
+  };
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const result = await request.post(
+      origin +
+        (existing ? "/api/auth/sign-in/email" : "/api/auth/sign-up/email"),
+      {
+        data,
+        headers: { origin },
+      },
+    );
+    if (result.status() !== 429) {
+      expect(result.ok()).toBe(true);
+      return data;
+    }
+    const wait = Number(result.headers()["x-retry-after"]);
+    expect(wait).toBeGreaterThan(0);
+    await new Promise((resolve) => setTimeout(resolve, (wait + 1) * 1000));
+  }
+  throw new Error("Could not create the test account within its retry budget.");
+}
+
+test("save, resume, isolate revisions and delete an owned review", async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  test.skip(
+    process.env.AUTH_E2E !== "1",
+    "Requires disposable migrated PostgreSQL.",
+  );
+  test.setTimeout(120_000);
+  const origin = new URL(baseURL!).origin;
+  const credentials = await account(page.request, origin);
+  await page.goto("/import");
+  await page
+    .getByLabel("Choose a public PDF")
+    .setInputFiles("public/samples/riverbend.pdf");
+  await page.getByRole("button", { name: "Review sample proposals" }).click();
+  await page
+    .getByRole("button", { name: "Confirm interpretation" })
+    .first()
+    .click();
+  const created = page.waitForRequest(
+    (req) => req.method() === "PUT" && req.url().includes("/api/applications/"),
+  );
+  await page.getByRole("button", { name: "Save review", exact: true }).click();
+  const write = await created;
+  const endpoint = write.url();
+  const { batch } = write.postDataJSON();
+  await expect(page.getByText("Review saved.", { exact: true })).toBeVisible();
+  await page.goto("/account");
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page).toHaveURL(/\/sign-in$/);
+  await account(page.request, origin, credentials);
+  await page.goto("/account");
+  await page.getByRole("link", { name: "Saved reviews", exact: true }).click();
+  await page.getByRole("link", { name: "riverbend.pdf" }).click();
+  await expect(page).toHaveURL(/\/applications\/[a-f0-9-]+$/);
+  const savedURL = page.url();
+  await page.reload();
+  await expect(page.getByText(/3 proposals · 1 confirmed/)).toBeVisible();
+  await expect(page.getByText("Review history (1)")).toBeVisible();
+  const other = await browser.newContext();
+  try {
+    expect(
+      (
+        await other.request.put(endpoint, {
+          headers: { origin },
+          data: { revision: 1, batch },
+        })
+      ).status(),
+    ).toBe(401);
+    const second = await account(other.request, origin);
+    const foreign = await other.newPage();
+    await foreign.goto(origin + "/dashboard");
+    await expect(
+      foreign.getByRole("link", { name: "riverbend.pdf" }),
+    ).toHaveCount(0);
+    await foreign.goto(savedURL);
+    await expect(
+      foreign.getByRole("heading", { name: "riverbend.pdf" }),
+    ).toHaveCount(0);
+    await expect(foreign.getByText("404", { exact: true })).toBeVisible();
+    expect(
+      (
+        await other.request.put(endpoint, {
+          headers: { origin },
+          data: { revision: 1, batch },
+        })
+      ).status(),
+    ).toBe(404);
+    expect(
+      (
+        await other.request.delete(endpoint, {
+          headers: { origin },
+          data: { revision: 1 },
+        })
+      ).status(),
+    ).toBe(404);
+    const db = new Pool({ connectionString: process.env.DATABASE_URL });
+    try {
+      const expired = await db.query(
+        `UPDATE "session" SET expires_at = (now() AT TIME ZONE 'UTC') - interval '1 minute' WHERE user_id IN (SELECT id FROM "user" WHERE email=$1)`,
+        [second.email],
+      );
+      expect(expired.rowCount).toBe(1);
+    } finally {
+      await db.end();
+    }
+    expect(
+      (
+        await other.request.delete(endpoint, {
+          headers: { origin },
+          data: { revision: 1 },
+        })
+      ).status(),
+    ).toBe(401);
+  } finally {
+    await other.close();
+  }
+  await page
+    .getByRole("button", { name: "Confirm interpretation" })
+    .first()
+    .click();
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.getByText("Review saved.", { exact: true })).toBeVisible();
+  expect(
+    (
+      await page.request.put(endpoint, {
+        headers: { origin },
+        data: { revision: 1, batch },
+      })
+    ).status(),
+  ).toBe(409);
+  expect(
+    (
+      await page.request.delete(endpoint, {
+        headers: { origin },
+        data: { revision: 1 },
+      })
+    ).status(),
+  ).toBe(409);
+  await page.reload();
+  await expect(page.getByText(/3 proposals · 2 confirmed/)).toBeVisible();
+  await page.getByRole("button", { name: "Delete review" }).click();
+  await page.getByRole("button", { name: "Confirm deletion" }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await expect(page.getByRole("link", { name: "riverbend.pdf" })).toHaveCount(
+    0,
+  );
+});
