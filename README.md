@@ -50,3 +50,7 @@ With accounts configured and the development database migrated, open **Import a 
 Open **Account → Saved reviews** after signing back in. Choose a notice, follow a citation, make an edit and select **Save changes**. If another tab saved first, open the latest saved review before editing again. **Delete review** asks for confirmation and removes the workspace and its stored source pages.
 
 Apply `drizzle/0001_saved_notice_reviews.sql` through `npm run db:migrate` using your development database's direct connection (`DATABASE_URL_UNPOOLED`). The workspace currently covers the notice review. Applicant facts, attachments and preflight runs are outside this save format.
+
+### Export the guest preflight
+
+Open **Try guest preflight** and scroll to **Take your results with you**. The plain-text report includes the current sample run, outstanding checks, source pages and quotes. The separate checklist records what the fictional applicant reported for joining. Edit and download the email draft locally. Its recipient starts blank because the sample notice gives no address. Changing applicant facts requires a rerun before downloading again. Email edits survive a rerun and reset on reload.

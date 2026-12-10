@@ -45,3 +45,7 @@ The new journey saved a confirmed proposal, signed out and back in, loaded the d
 ### Inclusive landing page
 
 Lint, typecheck, all 53 Vitest tests and the optimized production build passed. The bundled Playwright browser revision was unavailable. Using installed Chrome, all 16 desktop/mobile checks in landing.spec.ts, guest.spec.ts and import.spec.ts passed, including opening and closing the file guidance with Enter.
+
+### Guest submission files
+
+Lint, typecheck, all 53 Vitest tests and the production build passed. Running the guest Playwright spec against the production build with installed Chrome passed all four desktop/mobile cases. Checks read actual downloaded bytes, verified unresolved results and citations, disabled stale exports, and confirmed checklist updates and preserved email edits after a rerun.

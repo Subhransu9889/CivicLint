@@ -7,18 +7,12 @@ import notice from "@fixtures/public-notices/riverbend.json";
 import {
   initialFacts,
   runSample,
-  type SampleRun,
 } from "@/features/preflight-engine/riverbend";
 import { factsSchema, type Requirement } from "@/schemas/requirement";
+import { titles, statuses, explanation, transcriptStatus } from "@/features/preflight-engine/sample-report";
+import { SampleExports } from "./sample-exports";
 import "./preflight.css";
 
-const titles = {
-  eligibility: "Academic threshold",
-  deadline: "Submission deadline",
-  document: "Original transcript",
-  submission: "Submission instructions",
-  exception: "Exception",
-};
 const fields = {
   eligibility: "route",
   deadline: "submission",
@@ -26,37 +20,12 @@ const fields = {
   submission: "submission",
   exception: "route",
 };
-const statuses = {
-  PASS: "Passed",
-  FAIL: "Failed",
-  UNKNOWN: "Unknown",
-  NOT_APPLICABLE: "Not applicable",
-};
 type Draft = {
   route: string;
   percent: string;
   submission: string;
   transcript: string;
 };
-
-function explanation(
-  { rule, outcome, reason }: SampleRun["results"][number],
-  facts: SampleRun["facts"],
-) {
-  if (rule.category === "eligibility") {
-    if (outcome === "NOT_APPLICABLE")
-      return "The 70% threshold applies only to the undergraduate route.";
-    if (outcome === "UNKNOWN")
-      return "Enter the academic route and, for an undergraduate, the aggregate percentage.";
-    return `The sample undergraduate has ${facts.marksPercent}%. The minimum is 70%.`;
-  }
-  if (rule.category === "deadline") {
-    if (!facts.submittedAt)
-      return "Enter a fictional submission time to check the 15 March cutoff.";
-    return `The sample submission at ${facts.submittedAt} falls ${outcome === "PASS" ? "before" : "at or after"} the cutoff.`;
-  }
-  return reason;
-}
 
 function Evidence({ rule }: { rule: Requirement }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -266,17 +235,14 @@ export default function GuestPreflight() {
             </ul>
             <p>
               Joining checklist · Original transcript:{" "}
-              {run.facts.hasTranscript === undefined
-                ? "unknown"
-                : run.facts.hasTranscript
-                  ? "reported present"
-                  : "reported absent"}
+              {transcriptStatus(run)}
               .
             </p>
             <p>The issuing authority makes final decisions.</p>
           </details>
         )}
       </section>
+      <SampleExports run={run} runNumber={runNumber} stale={stale} />
     </main>
   );
 }

@@ -163,3 +163,24 @@
     padding-block: 32px;
   }
 }
+
+.sample-exports { margin-top: 16px; }
+.download-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.download-actions button {
+  min-height: 44px;
+  padding: 8px 14px;
+  background: var(--color-forest);
+  color: white;
+  border-radius: 8px;
+}
+.download-actions button:disabled { background: #56645b; cursor: default; }
+.sample-exports label { display: block; margin-top: 24px; font-weight: 600; }
+.sample-exports textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #89998c;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  resize: vertical;
+}
+.sample-exports textarea:focus-visible { outline: 3px solid var(--color-emerald); outline-offset: 3px; }

@@ -56,3 +56,36 @@ test("inspect a failed check, correct facts and rerun into the report", async ({
     page.getByLabel("Original transcript", { exact: true }),
   ).toHaveValue("");
 });
+
+test("download current results and retain email edits across reruns", async ({ page }) => {
+  await page.goto("/sample/preflight");
+  async function contents(button: string, filename: string) {
+    const pending = page.waitForEvent("download");
+    await page.getByRole("button", { name: button, exact: true }).click();
+    const download = await pending;
+    expect(download.suggestedFilename()).toBe(filename);
+    const stream = await download.createReadStream();
+    if (!stream) throw new Error("Download stream unavailable");
+    const chunks: Buffer[] = [];
+    for await (const chunk of stream) chunks.push(chunk);
+    return Buffer.concat(chunks).toString("utf8");
+  }
+  const report = await contents("Download report", "riverbend-sample-run-1-report.txt");
+  expect(report).toContain("Mandatory application checks needing attention: 2");
+  expect(report).toContain("Academic threshold · Failed");
+  expect(report).toContain("Submission deadline · Unknown");
+  expect(report).toContain("Page 1: “Applications must be submitted before 17:00");
+  const draft = page.getByLabel("Editable email draft");
+  await expect(draft).toHaveValue(/^To: \n/);
+  await draft.fill("Please confirm where I should apply.");
+  await page.getByLabel("Original transcript", { exact: true }).selectOption("present");
+  for (const name of ["Download report", "Download checklist", "Download email draft"]) {
+    await expect(page.getByRole("button", { name, exact: true })).toBeDisabled();
+  }
+  await page.getByRole("button", { name: "Rerun preflight" }).click();
+  const checklist = await contents("Download checklist", "riverbend-sample-run-2-checklist.txt");
+  expect(checklist).toContain("mandatory at joining");
+  expect(checklist).toContain("reported present. No file inspected.");
+  expect(checklist).toContain("DOC-001 · Page 2");
+  expect(await contents("Download email draft", "riverbend-sample-run-2-email-draft.txt")).toBe("Please confirm where I should apply.");
+});

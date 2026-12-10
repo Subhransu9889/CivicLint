@@ -65,3 +65,7 @@ Creation inserts the application and pages in one transaction. Subsequent saves 
 ### Public landing page
 
 Describe the notice review workflow for applicants and people helping them. Use the fictional fellowship for interactive preflight examples. Keep custom PDF review and sample preflight as separate entry points so visitors can tell which checks they can run.
+
+### Guest submission files
+
+Deliver the export milestone first for the existing guest preflight. Build both plain-text documents from its evaluated snapshot and preserve edits to the separate email draft across reruns. The sample only specifies a submission time, so the draft asks for the official channel. Saved workspaces will need revision-bound applicant facts and runs before they can offer equivalent exports.

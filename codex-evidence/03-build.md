@@ -31,3 +31,7 @@ Implemented the account dashboard, explicit review save, resume and deletion wit
 ### Applicant-facing landing page
 
 Replaced the graduate-specific footer and academic hero example with inclusive copy and the sample's cited deadline. Added a three-step PDF review walkthrough and keyboard-operable questions covering file support, privacy, guest access and eligibility decisions.
+
+### Guest submission files
+
+Added browser-local report, checklist and editable email text downloads to the sample preflight. The report shares labels and explanations with the preview. Stale facts disable downloads until the next successful run. The text draft survives reruns.
