@@ -73,6 +73,20 @@ test("save, resume, isolate revisions and delete an owned review", async ({
   await page.reload();
   await expect(page.getByText(/3 proposals · 1 confirmed/)).toBeVisible();
   await expect(page.getByText("Review history (1)")).toBeVisible();
+  const exportUrl = (revision: number) =>
+    endpoint + "/exports?kind=report&revision=" + revision;
+  async function readDownload(label: string, filename: string) {
+    const pending = page.waitForEvent("download");
+    await page.getByRole("button", { name: label, exact: true }).click();
+    const file = await pending;
+    expect(file.suggestedFilename()).toBe(filename);
+    const stream = await file.createReadStream();
+    if (!stream) throw new Error("Download did not produce a file.");
+    const chunks: Buffer[] = [];
+    for await (const chunk of stream) chunks.push(chunk);
+    return Buffer.concat(chunks).toString("utf8");
+  }
+  expect((await page.request.get(exportUrl(1))).status()).toBe(409);
   const other = await browser.newContext();
   try {
     expect(
@@ -85,8 +99,10 @@ test("save, resume, isolate revisions and delete an owned review", async ({
     ).toBe(401);
     const mutation = { headers: { origin }, data: { revision: 1, facts: {} } };
     expect((await other.request.patch(endpoint, mutation)).status()).toBe(401);
+    expect((await other.request.get(exportUrl(1))).status()).toBe(401);
     const second = await account(other.request, origin);
     expect((await other.request.patch(endpoint, mutation)).status()).toBe(404);
+    expect((await other.request.get(exportUrl(1))).status()).toBe(404);
     const foreign = await other.newPage();
     await foreign.goto(origin + "/dashboard");
     await expect(
@@ -122,6 +138,7 @@ test("save, resume, isolate revisions and delete an owned review", async ({
         [second.email],
       );
       expect(expired.rowCount).toBe(1);
+      expect((await other.request.get(exportUrl(1))).status()).toBe(401);
     } finally {
       await db.end();
     }
@@ -153,7 +170,31 @@ test("save, resume, isolate revisions and delete an owned review", async ({
   await expect(page.getByLabel("Submission time with timezone")).toHaveValue(
     "2027-03-15T16:59:00+05:30",
   );
+  const report = await readDownload(
+    "Download readiness report",
+    "civiclint-r2-report.txt",
+  );
+  expect(report.indexOf("REQ-002 · UNKNOWN")).toBeGreaterThan(0);
+  expect(report.indexOf("REQ-001 · PASS")).toBeGreaterThan(
+    report.indexOf("REQ-002 · UNKNOWN"),
+  );
+  expect(report).toContain("Page 1: “Applications must be submitted before");
+  const checklist = await readDownload(
+    "Download document checklist",
+    "civiclint-r2-checklist.txt",
+  );
+  expect(checklist).toContain("Awaiting requirement review");
+  expect(checklist).toContain("Page 2:");
+  await page
+    .getByLabel("Editable email draft")
+    .fill("Please confirm the application channel.");
+  expect(
+    await readDownload("Download email draft", "civiclint-r2-email-draft.txt"),
+  ).toBe("Please confirm the application channel.");
   await page.getByLabel("Submission time with timezone").fill("");
+  await expect(
+    page.getByRole("button", { name: "Download readiness report" }),
+  ).toBeDisabled();
   await expect(page.getByText(/Previous results are stale/)).toBeVisible();
   expect(
     (
@@ -188,6 +229,8 @@ test("save, resume, isolate revisions and delete an owned review", async ({
   ).toBe(409);
   await page.reload();
   await expect(page.getByText(/3 proposals · 2 confirmed/)).toBeVisible();
+  for (const rev of [2, 3])
+    expect((await page.request.get(exportUrl(rev))).status()).toBe(409);
   await page
     .getByRole("link", { name: "Applicant facts and preflight" })
     .click();
@@ -200,6 +243,10 @@ test("save, resume, isolate revisions and delete an owned review", async ({
   await expect(
     page.getByRole("heading", { name: /REQ-002 · FAIL/ }),
   ).toBeVisible();
+  expect(
+    await readDownload("Download readiness report", "civiclint-r4-report.txt"),
+  ).toContain("REQ-002 · FAIL");
+  expect((await page.request.get(exportUrl(2))).status()).toBe(409);
   await page.getByRole("link", { name: "Back to saved review" }).click();
   await page.getByRole("button", { name: "Delete review" }).click();
   await page.getByRole("button", { name: "Confirm deletion" }).click();

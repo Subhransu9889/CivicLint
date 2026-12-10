@@ -56,3 +56,9 @@ Open **Applicant facts and preflight** from a saved review. Confirm the relevant
 ### Export the guest preflight
 
 Open **Try guest preflight** and scroll to **Take your results with you**. The plain-text report includes the current sample run, outstanding checks, source pages and quotes. The separate checklist records what the fictional applicant reported for joining. Edit and download the email draft locally. Its recipient starts blank because the sample notice gives no address. Changing applicant facts requires a rerun before downloading again. Email edits survive a rerun and reset on reload.
+
+### Export a saved application
+
+Open **Applicant facts and preflight**, save a run, then choose a file under **Download your application files**. The readiness report lists failed and unresolved checks first with page citations and source coverage warnings. The checklist groups confirmed documents by application or joining stage and lists proposed document rules separately for review. Check the cited submission instructions before entering a recipient in the email draft. Draft edits stay in the tab and reset on reload or rerun.
+
+Each download requires the owner's current session and the matching saved revision. If another tab changes the review, reopen the latest preflight and rerun it as needed. These exports use the existing migration 0002.

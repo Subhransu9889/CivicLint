@@ -5,14 +5,7 @@ import notice from "@fixtures/public-notices/riverbend.json";
 import type { SampleRun } from "@/features/preflight-engine/riverbend";
 import { sampleFiles } from "@/features/preflight-engine/sample-report";
 
-function downloadText(filename: string, text: string) {
-  const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  link.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
+import { downloadText } from "@/lib/download-text";
 
 export function SampleExports({ run, runNumber, stale }: {
   run: SampleRun;

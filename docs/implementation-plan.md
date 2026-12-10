@@ -73,3 +73,7 @@ Deliver the export milestone first for the existing guest preflight. Build both 
 ### Preflight on a saved review
 
 The facts form runs against an explicitly saved application revision. Store only its latest applicant-confirmed answers and evaluated results together, using an owner-scoped revision check on the write. This keeps retry and concurrent edit behavior consistent with review saves. The engine revision and workspace revision identify stale results. Joining-stage rules do not collect application-stage facts. Showing per-rule outcomes avoids an overall readiness claim when source coverage remains uncertain.
+
+### Saved application exports
+
+Generate reports and checklists from one owner-scoped read of the latest review and evaluated snapshot. Pin each download to the revision displayed in the browser. Keep submission instructions verbatim and the editable recipient blank so a contact address is never inferred from unrelated text. Check the owner and revision again when downloading an edited email, while keeping the edits in the browser.

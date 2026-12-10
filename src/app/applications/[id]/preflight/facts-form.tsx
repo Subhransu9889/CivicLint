@@ -1,5 +1,6 @@
 "use client";
 
+import { SavedExports } from "./saved-exports";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { factsSchema, type Facts } from "@/schemas/requirement";
@@ -30,11 +31,13 @@ const inputStyle = "block w-full rounded-md border border-border bg-white p-2";
 
 export function FactsForm({
   id,
+  title,
   revision,
   entries,
   run,
 }: {
   id: string;
+  title: string;
   revision: number;
   entries: ReviewedRule[];
   run: SavedRun | null;
@@ -221,6 +224,15 @@ export function FactsForm({
           </>
         )}
       </section>
+      {run && (
+        <SavedExports
+          id={id}
+          revision={revision}
+          title={title}
+          entries={entries}
+          stale={!!stale || formState.isSubmitting}
+        />
+      )}
     </>
   );
 }

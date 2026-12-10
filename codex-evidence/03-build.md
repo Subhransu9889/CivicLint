@@ -39,3 +39,7 @@ Added browser-local report, checklist and editable email text downloads to the s
 ### Saved applicant preflight
 
 Added an authenticated facts form and a server-evaluated preflight snapshot. The existing workspace endpoint handles owner-checked, same-origin mutations and optimistic revision checks. Generated and reviewed migration 0002, which adds one nullable JSONB column. Older reviews have no snapshot until the owner runs preflight.
+
+### Saved application exports
+
+Added revision-checked, private plain-text downloads for readiness reports, document checklists and email drafts. Confirmed submission clauses appear beside the draft with their page citations. Proposed document stages require review, and uninspected files carry no authenticity claim. Both guest and saved flows use the same browser download helper.

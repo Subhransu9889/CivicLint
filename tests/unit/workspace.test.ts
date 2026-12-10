@@ -1,4 +1,8 @@
 import {
+  renderSavedExport,
+  submissionInstructions,
+} from "../../src/features/preflight-engine/saved-export";
+import {
   evaluateSaved,
   requestedFacts,
 } from "../../src/features/preflight-engine/saved";
@@ -84,4 +88,37 @@ it("asks only for applicable confirmed inputs and preserves unknown results", ()
     "NOT_APPLICABLE",
   ]);
   expect(run.revision).toBe(4);
+});
+
+it("exports source coverage, reviewed document stages and submission evidence", () => {
+  const batch = localDraft(notice);
+  const document = batch.entries.find(
+    (e) => e.current.category === "document",
+  )!;
+  const confirmed = review(notice, document, document.current, "confirmed");
+  batch.entries = [confirmed];
+  batch.unreadablePages = [3];
+  batch.concerns = ["Check the missing appendix."];
+  const run = evaluateSaved(batch, {}, 5, "2026-12-10T00:00:00Z");
+  const checklist = renderSavedExport("checklist", "Notice", batch, run);
+  expect(checklist).toContain("At application\nNo items recorded");
+  expect(checklist).toContain("At joining\nREQ-003 · Page 2:");
+  expect(checklist).toContain("Transcript presence: unknown.");
+  const report = renderSavedExport("report", "Notice", batch, run);
+  expect(report).toContain("unreadable pages: 3");
+  expect(report).toContain("Check the missing appendix.");
+  expect(report).toContain("The issuing authority makes final decisions.");
+  const submission = {
+    ...confirmed,
+    current: { ...confirmed.current, category: "submission" as const },
+  };
+  expect(submissionInstructions([{ ...submission, matched: false }])).toEqual(
+    [],
+  );
+  expect(submissionInstructions([submission])).toEqual([
+    expect.stringContaining(confirmed.current.evidence.quote),
+  ]);
+  expect(renderSavedExport("email-draft", "Notice", batch, run)).toMatch(
+    /^To: \nSubject:/,
+  );
 });

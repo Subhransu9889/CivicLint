@@ -53,3 +53,7 @@ Lint, typecheck, all 53 Vitest tests and the production build passed. Running th
 ### Saved applicant preflight
 
 Lint, typecheck, the production build and 54 Vitest tests passed. Migrated a fresh disposable local PostgreSQL cluster. Both authenticated workspace Playwright journeys passed in Chrome at desktop and mobile viewports. Checks covered reloading answers, stale results after fact and rule edits, a stale write conflict, source-backed outcomes and foreign-account read/write rejection. The cluster was stopped after verification.
+
+### Saved application exports
+
+Lint, typecheck, the production build and all 55 Vitest tests passed. All six desktop/mobile guest and authenticated workspace Chrome journeys passed against disposable loopback PostgreSQL. The workspace checks read downloaded file contents, verified unresolved-first ordering and preserved email edits, rejected logged-out, expired-session and foreign-account requests, blocked stale exports after a review change, and downloaded the updated report after rerunning. Unit coverage included unreadable pages, source concerns, document stages and matched submission evidence.
