@@ -69,3 +69,7 @@ Describe the notice review workflow for applicants and people helping them. Use 
 ### Guest submission files
 
 Deliver the export milestone first for the existing guest preflight. Build both plain-text documents from its evaluated snapshot and preserve edits to the separate email draft across reruns. The sample only specifies a submission time, so the draft asks for the official channel. Saved workspaces will need revision-bound applicant facts and runs before they can offer equivalent exports.
+
+### Preflight on a saved review
+
+The facts form runs against an explicitly saved application revision. Store only its latest applicant-confirmed answers and evaluated results together, using an owner-scoped revision check on the write. This keeps retry and concurrent edit behavior consistent with review saves. The engine revision and workspace revision identify stale results. Joining-stage rules do not collect application-stage facts. Showing per-rule outcomes avoids an overall readiness claim when source coverage remains uncertain.

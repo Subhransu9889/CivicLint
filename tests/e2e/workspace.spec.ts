@@ -83,7 +83,10 @@ test("save, resume, isolate revisions and delete an owned review", async ({
         })
       ).status(),
     ).toBe(401);
+    const mutation = { headers: { origin }, data: { revision: 1, facts: {} } };
+    expect((await other.request.patch(endpoint, mutation)).status()).toBe(401);
     const second = await account(other.request, origin);
+    expect((await other.request.patch(endpoint, mutation)).status()).toBe(404);
     const foreign = await other.newPage();
     await foreign.goto(origin + "/dashboard");
     await expect(
@@ -93,6 +96,8 @@ test("save, resume, isolate revisions and delete an owned review", async ({
     await expect(
       foreign.getByRole("heading", { name: "riverbend.pdf" }),
     ).toHaveCount(0);
+    await expect(foreign.getByText("404", { exact: true })).toBeVisible();
+    await foreign.goto(savedURL + "/preflight");
     await expect(foreign.getByText("404", { exact: true })).toBeVisible();
     expect(
       (
@@ -132,6 +137,34 @@ test("save, resume, isolate revisions and delete an owned review", async ({
     await other.close();
   }
   await page
+    .getByRole("link", { name: "Applicant facts and preflight" })
+    .click();
+  await expect(page.getByText("No preflight run saved yet.")).toBeVisible();
+  await page
+    .getByLabel("Submission time with timezone")
+    .fill("2027-03-15T16:59:00+05:30");
+  await page
+    .getByRole("button", { name: "Save facts and run preflight" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: /REQ-001 · PASS/ }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel("Submission time with timezone")).toHaveValue(
+    "2027-03-15T16:59:00+05:30",
+  );
+  await page.getByLabel("Submission time with timezone").fill("");
+  await expect(page.getByText(/Previous results are stale/)).toBeVisible();
+  expect(
+    (
+      await page.request.patch(endpoint, {
+        headers: { origin },
+        data: { revision: 1, facts: {} },
+      })
+    ).status(),
+  ).toBe(409);
+  await page.getByRole("link", { name: "Back to saved review" }).click();
+  await page
     .getByRole("button", { name: "Confirm interpretation" })
     .first()
     .click();
@@ -155,6 +188,19 @@ test("save, resume, isolate revisions and delete an owned review", async ({
   ).toBe(409);
   await page.reload();
   await expect(page.getByText(/3 proposals · 2 confirmed/)).toBeVisible();
+  await page
+    .getByRole("link", { name: "Applicant facts and preflight" })
+    .click();
+  await expect(page.getByText(/Previous results are stale/)).toBeVisible();
+  await page.getByLabel("Academic route").selectOption("undergraduate");
+  await page.getByLabel("Aggregate percentage").fill("69");
+  await page
+    .getByRole("button", { name: "Save facts and run preflight" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: /REQ-002 · FAIL/ }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Back to saved review" }).click();
   await page.getByRole("button", { name: "Delete review" }).click();
   await page.getByRole("button", { name: "Confirm deletion" }).click();
   await expect(page).toHaveURL(/\/dashboard$/);

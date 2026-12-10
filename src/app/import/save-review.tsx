@@ -145,7 +145,8 @@ export function SaveReview({
       {deleting && (
         <div>
           <p>
-            Delete this saved review and its source pages from your account?
+            Delete this review, its source pages, saved answers and preflight
+            results from your account?
           </p>
           <button
             className="underline mr-4"

@@ -35,3 +35,7 @@ Replaced the graduate-specific footer and academic hero example with inclusive c
 ### Guest submission files
 
 Added browser-local report, checklist and editable email text downloads to the sample preflight. The report shares labels and explanations with the preview. Stale facts disable downloads until the next successful run. The text draft survives reruns.
+
+### Saved applicant preflight
+
+Added an authenticated facts form and a server-evaluated preflight snapshot. The existing workspace endpoint handles owner-checked, same-origin mutations and optimistic revision checks. Generated and reviewed migration 0002, which adds one nullable JSONB column. Older reviews have no snapshot until the owner runs preflight.

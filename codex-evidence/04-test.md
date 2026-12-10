@@ -49,3 +49,7 @@ Lint, typecheck, all 53 Vitest tests and the optimized production build passed. 
 ### Guest submission files
 
 Lint, typecheck, all 53 Vitest tests and the production build passed. Running the guest Playwright spec against the production build with installed Chrome passed all four desktop/mobile cases. Checks read actual downloaded bytes, verified unresolved results and citations, disabled stale exports, and confirmed checklist updates and preserved email edits after a rerun.
+
+### Saved applicant preflight
+
+Lint, typecheck, the production build and 54 Vitest tests passed. Migrated a fresh disposable local PostgreSQL cluster. Both authenticated workspace Playwright journeys passed in Chrome at desktop and mobile viewports. Checks covered reloading answers, stale results after fact and rule edits, a stale write conflict, source-backed outcomes and foreign-account read/write rejection. The cluster was stopped after verification.

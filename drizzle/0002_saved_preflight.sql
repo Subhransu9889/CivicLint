@@ -1,0 +1,1 @@
+ALTER TABLE "applications" ADD COLUMN "latest_run" jsonb;

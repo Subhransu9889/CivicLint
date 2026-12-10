@@ -49,7 +49,9 @@ With accounts configured and the development database migrated, open **Import a 
 
 Open **Account → Saved reviews** after signing back in. Choose a notice, follow a citation, make an edit and select **Save changes**. If another tab saved first, open the latest saved review before editing again. **Delete review** asks for confirmation and removes the workspace and its stored source pages.
 
-Apply `drizzle/0001_saved_notice_reviews.sql` through `npm run db:migrate` using your development database's direct connection (`DATABASE_URL_UNPOOLED`). The workspace currently covers the notice review. Applicant facts, attachments and preflight runs are outside this save format.
+Apply the reviewed migrations through `npm run db:migrate` using your development database's direct connection (`DATABASE_URL_UNPOOLED`). Migration 0002 adds the latest preflight snapshot to a saved review. Existing reviews start with no saved answers or run.
+
+Open **Applicant facts and preflight** from a saved review. Confirm the relevant requirements in the review first and save those changes. The form asks for facts used by confirmed application-stage rules. Leave unknown answers blank. Choose **Save facts and run preflight** to store your self-reported answers, rule outcomes, citations, evaluation time and engine version in your account. Later review edits mark earlier results stale. Saving another run replaces the previous snapshot. Deleting the review deletes its saved answers and results. Private document files are outside this workflow.
 
 ### Export the guest preflight
 

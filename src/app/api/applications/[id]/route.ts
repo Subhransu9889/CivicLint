@@ -3,9 +3,13 @@ import { workspaceOwner } from "@/lib/session";
 import {
   deleteWorkspace,
   saveWorkspace,
+  savePreflight,
 } from "@/server/repositories/workspaces";
 import { revisionSchema, saveSchema } from "@/schemas/workspace";
 
+import { factsSchema } from "@/schemas/requirement";
+
+const preflightBody = revisionSchema.extend({ facts: factsSchema });
 const maxBytes = 3 * 1024 * 1024;
 async function mutate(
   request: Request,
@@ -43,6 +47,18 @@ async function mutate(
   } catch {
     return new Response(null, { status: 400 });
   }
+  if (request.method === "PATCH") {
+    const body = preflightBody.safeParse(value);
+    if (!body.success) return new Response(null, { status: 422 });
+    return new Response(null, {
+      status: await savePreflight(
+        owner,
+        id,
+        body.data.revision,
+        body.data.facts,
+      ),
+    });
+  }
   if (request.method === "DELETE") {
     const body = revisionSchema.safeParse(value);
     if (!body.success) return new Response(null, { status: 422 });
@@ -69,3 +85,4 @@ async function handle(
 }
 export const PUT = handle;
 export const DELETE = handle;
+export const PATCH = handle;

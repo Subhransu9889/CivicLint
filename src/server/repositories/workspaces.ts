@@ -2,6 +2,11 @@ import "server-only";
 import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
+import {
+  evaluateSaved,
+  requestedFacts,
+} from "../../features/preflight-engine/saved";
+import type { Facts } from "../../schemas/requirement";
 import { database } from "../../db";
 import { applications, sourcePages } from "../../db/schema/applications";
 import { checkReview, saveSchema } from "../../schemas/workspace";
@@ -37,7 +42,12 @@ async function noticePages(owner: string, id: string) {
 }
 export async function loadWorkspace(owner: string, id: string) {
   const [row] = await database()
-    .select()
+    .select({
+      title: applications.title,
+      revision: applications.revision,
+      noticeVersion: applications.noticeVersion,
+      review: applications.review,
+    })
     .from(applications)
     .where(owned(owner, id));
   if (!row) return null;
@@ -139,4 +149,44 @@ export async function deleteWorkspace(
     .from(applications)
     .where(owned(owner, id));
   return existing ? 409 : 404;
+}
+
+export async function loadPreflight(owner: string, id: string) {
+  const [row] = await database()
+    .select({
+      title: applications.title,
+      revision: applications.revision,
+      batch: applications.review,
+      run: applications.latestRun,
+    })
+    .from(applications)
+    .where(owned(owner, id));
+  return row;
+}
+
+export async function savePreflight(
+  owner: string,
+  id: string,
+  revision: number,
+  facts: Facts,
+) {
+  const db = database();
+  const [row] = await db
+    .select({ batch: applications.review, revision: applications.revision })
+    .from(applications)
+    .where(owned(owner, id));
+  if (!row) return 404;
+  if (row.revision !== revision) return 409;
+  const fields = requestedFacts(row.batch.entries, facts);
+  if (Object.keys(facts).some((key) => !fields.has(key as keyof Facts)))
+    return 422;
+  const now = new Date();
+  const nextRevision = revision + 1;
+  const run = evaluateSaved(row.batch, facts, nextRevision, now.toISOString());
+  const updated = await db
+    .update(applications)
+    .set({ latestRun: run, revision: nextRevision, updatedAt: now })
+    .where(and(owned(owner, id), eq(applications.revision, revision)))
+    .returning({ id: applications.id });
+  return updated.length ? 200 : 409;
 }

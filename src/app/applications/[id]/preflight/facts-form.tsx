@@ -1,0 +1,226 @@
+"use client";
+
+import { useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
+import { factsSchema, type Facts } from "@/schemas/requirement";
+import {
+  requestedFacts,
+  savedEngineVersion,
+  type ReviewedRule,
+  type SavedRun,
+} from "@/features/preflight-engine/saved";
+
+type Draft = {
+  route: string;
+  marksPercent: string;
+  submittedAt: string;
+  hasTranscript: string;
+};
+function parseDraft(draft: Partial<Draft>): Facts {
+  return {
+    route: factsSchema.shape.route.safeParse(draft.route).data,
+    marksPercent: draft.marksPercent ? Number(draft.marksPercent) : undefined,
+    submittedAt: draft.submittedAt?.trim() || undefined,
+    hasTranscript: draft.hasTranscript
+      ? draft.hasTranscript === "present"
+      : undefined,
+  };
+}
+const inputStyle = "block w-full rounded-md border border-border bg-white p-2";
+
+export function FactsForm({
+  id,
+  revision,
+  entries,
+  run,
+}: {
+  id: string;
+  revision: number;
+  entries: ReviewedRule[];
+  run: SavedRun | null;
+}) {
+  const facts = run?.facts;
+  const { register, control, handleSubmit, formState } = useForm<Draft>({
+    defaultValues: {
+      route: facts?.route ?? "",
+      marksPercent: facts?.marksPercent?.toString() ?? "",
+      submittedAt: facts?.submittedAt ?? "",
+      hasTranscript:
+        facts?.hasTranscript === undefined
+          ? ""
+          : facts.hasTranscript
+            ? "present"
+            : "absent",
+    },
+  });
+  const fields = requestedFacts(entries, parseDraft(useWatch({ control })));
+  const [message, setMessage] = useState("");
+  const [conflict, setConflict] = useState(false);
+  const stale =
+    run &&
+    (conflict ||
+      formState.isDirty ||
+      run.revision !== revision ||
+      run.engine !== savedEngineVersion);
+  async function save(values: Draft) {
+    const input = Object.fromEntries(
+      Object.entries(parseDraft(values)).filter(([key]) =>
+        fields.has(key as keyof Facts),
+      ),
+    );
+    const parsed = factsSchema.safeParse(input);
+    if (!parsed.success) {
+      setMessage(
+        "Check the percentage and include a valid date, time and UTC offset for the submission.",
+      );
+      return;
+    }
+    try {
+      const response = await fetch(`/api/applications/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ revision, facts: parsed.data }),
+      });
+      if (response.ok) {
+        window.location.reload();
+        return;
+      }
+      if (response.status === 409) {
+        setConflict(true);
+        setMessage(
+          "Another change was saved. Reload the latest revision before running again.",
+        );
+      } else {
+        setMessage(
+          response.status === 401
+            ? "Your session expired. Sign in again before saving."
+            : "Could not save this run. Your edits are still in this tab.",
+        );
+      }
+    } catch {
+      setMessage("Could not reach the workspace. Retry to save your edits.");
+    }
+  }
+
+  return (
+    <>
+      <form
+        onSubmit={handleSubmit(save)}
+        className="space-y-4 rounded-xl border border-border bg-white p-5"
+      >
+        <h2 className="text-2xl font-semibold">Applicant facts</h2>
+        <p>
+          Saving records these answers and the check results in your account.
+          Leave unknown answers blank.
+        </p>
+        <fieldset disabled={formState.isSubmitting} className="space-y-3">
+          {fields.has("route") && (
+            <label className="block">
+              Academic route
+              <select className={inputStyle} {...register("route")}>
+                <option value="">Unknown</option>
+                <option value="graduate">Graduate</option>
+                <option value="undergraduate">Undergraduate</option>
+              </select>
+            </label>
+          )}
+          {fields.has("marksPercent") && (
+            <label className="block">
+              Aggregate percentage
+              <input
+                type="number"
+                min="0"
+                max="100"
+                step="any"
+                className={inputStyle}
+                {...register("marksPercent")}
+              />
+            </label>
+          )}
+          {fields.has("submittedAt") && (
+            <label className="block">
+              Submission time with timezone
+              <input
+                className={inputStyle}
+                aria-describedby="zone-help"
+                {...register("submittedAt")}
+              />
+              <small id="zone-help">
+                Use an explicit offset, for example 2027-03-15T16:59:00+05:30.
+              </small>
+            </label>
+          )}
+          {fields.has("hasTranscript") && (
+            <label className="block">
+              Original transcript (self-reported)
+              <select className={inputStyle} {...register("hasTranscript")}>
+                <option value="">Unknown</option>
+                <option value="present">Reported present</option>
+                <option value="absent">Reported absent</option>
+              </select>
+            </label>
+          )}
+          {!fields.size && (
+            <p>
+              The confirmed application rules currently request no applicant
+              facts.
+            </p>
+          )}
+          <button disabled={conflict} className="cta">
+            Save facts and run preflight
+          </button>
+        </fieldset>
+        <p role="status">{message}</p>
+        {conflict && (
+          <a className="source-link" href={`/applications/${id}/preflight`}>
+            Reload latest revision
+          </a>
+        )}
+      </form>
+      <section className="space-y-3" aria-labelledby="results-heading">
+        <h2 id="results-heading" className="text-2xl font-semibold">
+          Saved application checks
+        </h2>
+        {!run ? (
+          <p>No preflight run saved yet.</p>
+        ) : stale ? (
+          <p role="status">
+            Previous results are stale. Run preflight on the latest saved review
+            and answers.
+          </p>
+        ) : (
+          <>
+            <p>
+              Evaluated {run.evaluatedAt} · Revision {run.revision}
+            </p>
+            {!run.results.length && (
+              <p>
+                No requirements available. Review the source pages before
+                assessing readiness.
+              </p>
+            )}
+            {run.results.map((result) => (
+              <article
+                key={result.id}
+                className="space-y-2 rounded-xl border border-border bg-white p-4"
+              >
+                <h3 className="font-semibold">
+                  {result.id} · {result.outcome.replaceAll("_", " ")} ·{" "}
+                  {result.severity}
+                </h3>
+                <p>{result.reason}</p>
+                <blockquote>{result.quote}</blockquote>
+                <a
+                  className="source-link"
+                  href={`/applications/${id}#source-page-${result.page}`}
+                >
+                  Source page {result.page}
+                </a>
+              </article>
+            ))}
+          </>
+        )}
+      </section>
+    </>
+  );
+}

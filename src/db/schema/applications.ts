@@ -1,3 +1,4 @@
+import type { SavedRun } from "../../features/preflight-engine/saved";
 import {
   pgTable,
   uuid,
@@ -21,6 +22,7 @@ export const applications = pgTable(
     title: text("title").notNull(),
     noticeVersion: text("notice_version").notNull(),
     review: jsonb("review").$type<ReviewBatch>().notNull(),
+    latestRun: jsonb("latest_run").$type<SavedRun>(),
     revision: integer("revision").notNull().default(1),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()

@@ -22,6 +22,13 @@ export default async function SavedReview({
         Saved reviews
       </Link>
       <h1 className="break-all">{saved.title}</h1>
+      <a className="source-link" href={`/applications/${id}/preflight`}>
+        Applicant facts and preflight
+      </a>
+      <p>
+        Preflight uses your saved review. Save any requirement edits before
+        running checks.
+      </p>
       <RequirementReview
         key={id}
         notice={saved.notice}
