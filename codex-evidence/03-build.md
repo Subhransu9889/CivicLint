@@ -43,3 +43,7 @@ Added an authenticated facts form and a server-evaluated preflight snapshot. The
 ### Saved application exports
 
 Added revision-checked, private plain-text downloads for readiness reports, document checklists and email drafts. Confirmed submission clauses appear beside the draft with their page citations. Proposed document stages require review, and uninspected files carry no authenticity claim. Both guest and saved flows use the same browser download helper.
+
+### Pull-request checks
+
+Added a GitHub Actions workflow for locked dependency installation, lint, type generation and checking, Vitest, migrations, a production build and the full Playwright suite with authenticated tests enabled. The job uses a loopback-only PostgreSQL service and generates its session secret per run.

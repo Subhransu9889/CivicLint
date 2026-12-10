@@ -77,3 +77,7 @@ The facts form runs against an explicitly saved application revision. Store only
 ### Saved application exports
 
 Generate reports and checklists from one owner-scoped read of the latest review and evaluated snapshot. Pin each download to the revision displayed in the browser. Keep submission instructions verbatim and the editable recipient blank so a contact address is never inferred from unrelated text. Check the owner and revision again when downloading an edited email, while keeping the edits in the browser.
+
+### Pull-request CI
+
+Run the existing quality gates and full browser suite in one read-only GitHub Actions job so the tests exercise the same build and migrated disposable database. Use a single browser worker to avoid synthetic account journeys competing for the same loopback auth rate limit. Use the locked Playwright dependency to install Chromium for Linux.

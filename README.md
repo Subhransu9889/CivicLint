@@ -25,6 +25,8 @@ npm start
 
 After building, run the desktop and mobile browser checks with `npx playwright install chromium` followed by `npm run test:e2e`. Alternatively use installed Google Chrome with `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`. The suite starts its own loopback server.
 
+The [CivicLint CI workflow](.github/workflows/ci.yml) runs on pull requests and supports manual runs from GitHub Actions. It uses Node 24, installs the npm lockfile, applies the migrations to a disposable PostgreSQL 17 service, and exercises both guest and signed-in journeys against a production build. The job generates its own session secret and runs the extraction evaluations with synthetic fixtures.
+
 The rules and applicant facts pass through Zod before evaluation. The evaluator receives the stage explicitly and uses the timestamp supplied in facts. The fictional documents, expected rules and applicants live under `fixtures/`. The issuer makes final decisions in a real application.
 
 See the [implementation plan](docs/implementation-plan.md), [architecture](docs/architecture.md) and [build evidence](codex-evidence/03-build.md).

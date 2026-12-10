@@ -57,3 +57,7 @@ Lint, typecheck, the production build and 54 Vitest tests passed. Migrated a fre
 ### Saved application exports
 
 Lint, typecheck, the production build and all 55 Vitest tests passed. All six desktop/mobile guest and authenticated workspace Chrome journeys passed against disposable loopback PostgreSQL. The workspace checks read downloaded file contents, verified unresolved-first ordering and preserved email edits, rejected logged-out, expired-session and foreign-account requests, blocked stale exports after a review change, and downloaded the updated report after rerunning. Unit coverage included unreadable pages, source concerns, document stages and matched submission evidence.
+
+### Pull-request CI rehearsal
+
+From a fresh archive of tracked files, ran npm ci offline, lint, typecheck and Vitest (55 passed). Applied the migrations to a new local PostgreSQL cluster, built the production app and ran the entire Playwright suite with authenticated checks enabled, one worker and focused tests forbidden. All 22 passed. The cluster was stopped after verification. See the automation evidence for differences from the GitHub runner.
