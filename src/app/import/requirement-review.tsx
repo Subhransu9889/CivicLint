@@ -9,7 +9,7 @@ import {
   review,
   type ReviewEntry,
 } from "@/features/requirement-compiler/compile";
-import { localDraft, sampleHash } from "@/features/requirement-compiler/local";
+import { isCuratedSample, localDraft } from "@/features/requirement-compiler/local";
 import { confirmationFor, type Logic } from "@/schemas/requirement";
 
 function describe(rule: Logic): string {
@@ -252,7 +252,7 @@ export function RequirementReview({
     initial?.batch ?? null,
   );
   const [adding, setAdding] = useState(false);
-  const sample = notice.hash === sampleHash;
+  const sample = isCuratedSample(notice.hash);
   return (
     <section
       className="space-y-4 border-t border-border pt-6"

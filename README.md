@@ -53,7 +53,7 @@ Open **Account → Saved reviews** after signing back in. Each dashboard card sh
 
 Apply the reviewed migrations through `npm run db:migrate` using your development database's direct connection (`DATABASE_URL_UNPOOLED`). Migration 0002 adds the latest preflight snapshot to a saved review. Existing reviews start with no saved answers or run.
 
-Open **Applicant facts and preflight** from a saved review. Confirm the relevant requirements in the review first and save those changes. The form asks for facts used by confirmed application-stage rules. Leave unknown answers blank. Choose **Save facts and run preflight** to store your self-reported answers, rule outcomes, citations, evaluation time and engine version in your account. Later review edits mark earlier results stale. Saving another run replaces the previous snapshot. Deleting the review deletes its saved answers and results. Private document files are outside this workflow.
+Open **Applicant facts and preflight** from a saved review. Confirm the relevant requirements in the review first and save those changes. The form asks for facts used by confirmed application-stage rules. Leave unknown answers blank. Choose **Save facts and run preflight** to store your self-reported answers, rule outcomes, citations, evaluation time and engine version in your account. Later review edits mark earlier results stale. Saving another run replaces the previous snapshot. Deleting the review deletes its saved answers and results. Document selections stay local to the preflight page.
 
 ### Export the guest preflight
 
@@ -68,3 +68,9 @@ Each download requires the owner's current session and the matching saved revisi
 ### Review submission wording
 
 When a submission clause matches its cited page, choose **Confirm submission wording** to keep the original instructions alongside the editable email draft. Check the category and stage before confirming. The application report retains the quotation and leaves compliance unresolved for manual checking. Editing the clause clears its confirmation. Instructions due at joining are labeled separately, and the draft recipient stays blank until you enter it.
+
+### Prepare documents locally
+
+On the guest or saved preflight page, choose a file beside a confirmed document requirement. Open its source citation to check what the issuer asks for at application or joining. For the revised Riverbend joining clause, CivicLint reads the first five bytes locally and reports whether the PDF header is present. Other formats require manual review. The filename and result appear in the downloaded checklist. A matching header cannot establish readability, contents or authenticity. Choosing a file leaves your self-reported answers and eligibility results unchanged.
+
+Selections survive a preflight rerun and clear when you leave or reload the page. The checklist you download includes selected filenames, so review it before sharing. Use **Remove file** to omit a name from subsequent downloads. Document contents and authenticity require manual review.

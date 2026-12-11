@@ -1,3 +1,4 @@
+import { checkDocumentPreparation } from "./document-preparation";
 import { Pool } from "pg";
 import { randomUUID } from "node:crypto";
 import { expect, test, type APIRequestContext } from "@playwright/test";
@@ -323,4 +324,18 @@ test("save a source-confirmed submission instruction and use it in preflight", a
   await expect(exports.getByLabel("Editable email draft")).toHaveValue(
     /^To: \n/,
   );
+});
+
+test("prepare a confirmed saved document locally across reruns", async ({ page, baseURL }) => {
+  test.skip(process.env.AUTH_E2E !== "1", "Requires disposable migrated PostgreSQL.");
+  test.setTimeout(120_000);
+  await account(page.request, new URL(baseURL!).origin);
+  await page.goto("/import");
+  await page.getByLabel("Choose a public PDF").setInputFiles("public/samples/riverbend.pdf");
+  await page.getByRole("button", { name: "Review sample proposals" }).click();
+  await page.getByRole("listitem").filter({ has: page.getByRole("heading", { name: /· document$/ }) }).getByRole("button", { name: "Confirm interpretation" }).click();
+  await page.getByRole("button", { name: "Save review", exact: true }).click();
+  await page.getByRole("link", { name: "Open saved review" }).click();
+  await page.getByRole("link", { name: "Applicant facts and preflight" }).click();
+  await checkDocumentPreparation(page, true);
 });

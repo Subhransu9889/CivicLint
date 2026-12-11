@@ -2,7 +2,7 @@
   {
     "schemaVersion": 1,
     "id": "ELG-001",
-    "noticeVersion": "riverbend-sample-v1",
+    "noticeVersion": "riverbend-sample-v2",
     "category": "eligibility",
     "severity": "mandatory",
     "stage": "application",
@@ -31,7 +31,7 @@
   {
     "schemaVersion": 1,
     "id": "DUE-001",
-    "noticeVersion": "riverbend-sample-v1",
+    "noticeVersion": "riverbend-sample-v2",
     "category": "deadline",
     "severity": "mandatory",
     "stage": "application",
@@ -52,13 +52,13 @@
   {
     "schemaVersion": 1,
     "id": "DOC-001",
-    "noticeVersion": "riverbend-sample-v1",
+    "noticeVersion": "riverbend-sample-v2",
     "category": "document",
     "severity": "mandatory",
     "stage": "joining",
     "evidence": {
       "page": 2,
-      "quote": "Selected fellows must present their original transcript at joining."
+      "quote": "Selected fellows must present their original transcript at joining. Provide a PDF copy of the transcript at joining."
     },
     "review": "confirmed",
     "interpretation": {

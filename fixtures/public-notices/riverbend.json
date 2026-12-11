@@ -1,6 +1,6 @@
 {
   "title": "Riverbend Civic Fellowship",
-  "version": "riverbend-sample-v1",
+  "version": "riverbend-sample-v2",
   "fictional": true,
   "pages": [
     {
@@ -15,7 +15,7 @@
       "number": 2,
       "heading": "Joining documents",
       "paragraphs": [
-        "Selected fellows must present their original transcript at joining."
+        "Selected fellows must present their original transcript at joining. Provide a PDF copy of the transcript at joining."
       ]
     }
   ]

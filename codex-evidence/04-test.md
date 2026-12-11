@@ -65,3 +65,15 @@ From a fresh archive of tracked files, ran npm ci offline, lint, typecheck and V
 ### Saved reviews dashboard
 
 Lint, typecheck, production build and all 57 Vitest tests passed. Deadline tests cover exact boundaries, equivalent instants with different offsets, missing clauses and conflicting or unresolved dates. Both authenticated desktop/mobile Playwright journeys passed against disposable PostgreSQL, including the missing-run state, current failed/unresolved counts, stale results, direct preflight navigation and account isolation. The first browser run exposed an ambiguous filename locator after adding the preflight link. Matching the review link's exact accessible name fixed the test.
+
+### Submission wording baseline · 10 December 2026
+
+At 4fca316, lint, typecheck, all 58 Vitest tests and the production build passed. All 24 Playwright cases passed against disposable loopback PostgreSQL with installed Chrome, including the source-confirmed submission workflow at desktop and mobile widths.
+
+### Local document preparation · 10 December 2026
+
+Lint, typecheck, 58 Vitest tests, the production build and all 28 Playwright cases passed. Chrome exercised guest and authenticated preflight at desktop and mobile viewport sizes. The new journeys checked stage and source links, selected a synthetic file, reran preflight, read the downloaded checklist, removed the file, checked keyboard focus, reran and confirmed the name was gone. Reload cleared a fresh selection. The browser request URLs and bodies contained neither the fixture filename nor its content marker in plain text or base64. Mobile coverage used emulation. The disposable PostgreSQL cluster was stopped after verification.
+
+### Riverbend PDF header · 11 December 2026
+
+The production build and all 28 desktop and emulated-mobile Playwright cases passed with installed Chrome and disposable PostgreSQL. Guest and signed-in journeys selected a mislabeled file, downloaded its missing-header result, replaced it with a file starting with %PDF-, and downloaded the updated result. Both selection and removal were exercised across reruns. The database was stopped after the run. Following the browser run, the original sample fingerprint was also retained for older imports. Lint, typecheck and all 60 Vitest tests passed, including old-notice compatibility and confirmed-clause gating.

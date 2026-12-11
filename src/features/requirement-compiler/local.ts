@@ -2,8 +2,14 @@ import labels from "../../../fixtures/expected-rules/riverbend.json";
 import type { ParsedNotice } from "../document-parser/intake";
 import { candidateSchema, compile, type Candidate } from "./compile";
 
-export const sampleHash =
-  "586bcb05104a5276632ea1bf719c3e0bd8da006145415dd117691133f489c7b9";
+import { sampleHash } from "../document-parser/riverbend-format";
+export { sampleHash };
+const originalSampleHash = "586bcb05104a5276632ea1bf719c3e0bd8da006145415dd117691133f489c7b9";
+
+export function isCuratedSample(hash: string) {
+  return hash === sampleHash || hash === originalSampleHash;
+}
+
 const groups = [
   ["exception", /\b(except|unless|exempt|waiver)\b/i],
   ["deadline", /\b(deadline|before|last date|no later than)\b/i],
@@ -13,14 +19,16 @@ const groups = [
 ] as const;
 
 export function localDraft(notice: ParsedNotice) {
-  if (notice.hash === sampleHash) {
+  if (isCuratedSample(notice.hash)) {
     const rules = labels.map(
       ({ category, severity, stage, evidence, interpretation }) =>
         candidateSchema.parse({
           category,
           severity,
           stage,
-          evidence,
+          evidence: notice.hash === originalSampleHash && category === "document"
+            ? { page: 2, quote: "Selected fellows must present their original transcript at joining." }
+            : evidence,
           interpretation,
         }),
     );

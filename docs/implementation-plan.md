@@ -89,3 +89,11 @@ Read summary fields in a single owner-scoped query. Use a cutoff only when all r
 ### Submission wording review
 
 Keep human confirmation of a source passage separate from confirmation of executable rule logic. Only a matched submission clause with unsupported logic can receive the source-only review state. Reuse the existing revision history, recheck citations on save and show the stage with each instruction. For the applicable stage, compliance remains unknown until a supported check exists.
+
+### Local document preparation
+
+Keep one filename per matched, confirmed document rule in client component state. The picker releases the file immediately. A saved rerun refreshes server data and remounts the revision-specific facts form while preserving the surrounding preparation state. Append the local selection summary in the browser after a successful owner- and revision-checked checklist download. Filenames never enter the saved review, facts, run or export request.
+
+### Riverbend PDF copy check
+
+Riverbend v2 adds a PDF transcript copy at joining. Enable the local header check only for its confirmed, page-matched joining clause. Prior versions and other notices retain manual format review. Read five bytes per selection and keep the result in browser state alongside the filename. Eligibility continues to use confirmed applicant facts.

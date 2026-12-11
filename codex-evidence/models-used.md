@@ -11,3 +11,7 @@
 9 December 2026 · Codex (GPT-6 family, exact identifier unknown) implemented the compiler, reviewer and evaluation checks. No runtime model was invoked. Integration tests used explicitly synthetic model identifiers.
 
 9 December 2026 · Codex (GPT-6 family, exact identifier unknown) implemented owner-scoped save and resume and exercised local PostgreSQL and browser tests. No runtime model calls were needed.
+
+10 December 2026 · Codex (GPT-6 family, exact identifier unknown) implemented and tested browser-local document preparation. This feature uses no runtime model.
+
+11 December 2026 · Codex (GPT-6 family, exact identifier unknown) implemented and tested the Riverbend PDF header check. The feature uses no runtime model.

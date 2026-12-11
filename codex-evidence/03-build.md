@@ -55,3 +55,11 @@ Added deadline and preflight summaries and a direct link to each application's c
 ### Source-confirmed submission instructions
 
 Connected non-executable submission clauses from the import inspector through saved review validation, preflight explanations and the email draft's source references. Existing review snapshots remain readable. The reviewed stage is displayed with each quoted instruction.
+
+### Local document preparation · 10 December 2026
+
+Added a shared source-linked document picker to guest and saved preflight. The browser holds the selected name per requirement, clears the file input immediately, and includes the name in the locally downloaded checklist. Saved reruns refresh the workspace from the server while preserving selections. Document content review remains manual.
+
+### Local PDF header check · 11 December 2026
+
+Revised the synthetic Riverbend notice, its PDF fingerprint and hand-labeled evidence together. Guest and saved checklists record the local PDF header result for the confirmed v2 joining clause. The selection stays in the browser. Replacing or removing a selection invalidates its outstanding read.

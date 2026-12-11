@@ -201,8 +201,7 @@ export default function GuestPreflight() {
               <option value="absent">Reported absent</option>
             </select>
             <small>
-              Required at joining. Presence is self-reported. No file is
-              inspected.
+              Required at joining. Presence is self-reported.
             </small>
           </fieldset>
           {error && <p role="alert">{error}</p>}

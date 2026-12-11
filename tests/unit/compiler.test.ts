@@ -1,3 +1,4 @@
+import { requiresPdfCopy } from "../../src/features/document-parser/riverbend-format";
 import { expect, it } from "vitest";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -104,4 +105,32 @@ it("flags contradictory bounds and assigns stable proposal IDs across response o
   expect(
     compile(source, { rules: rules.reverse(), concerns: [] }).entries,
   ).toEqual(batch.entries);
+});
+
+it("limits the PDF copy check to the confirmed revised Riverbend clause", () => {
+  const entry = localDraft(source).entries.find((entry) => entry.current.category === "document")!;
+  const confirmed = review(source, entry, entry.current, "confirmed").current;
+  expect(requiresPdfCopy(confirmed)).toBe(true);
+  expect(requiresPdfCopy(entry.current)).toBe(false);
+  expect(requiresPdfCopy({ ...confirmed, noticeVersion: "riverbend-sample-v1" })).toBe(false);
+  expect(requiresPdfCopy({ ...confirmed, stage: "application" })).toBe(false);
+  expect(requiresPdfCopy({
+    ...confirmed,
+    evidence: { page: 2, quote: "Selected fellows must present their original transcript at joining." },
+  })).toBe(false);
+});
+
+it("retains curated imports for the original PDF without applying the newer format clause", () => {
+  const oldNotice = {
+    hash: "586bcb05104a5276632ea1bf719c3e0bd8da006145415dd117691133f489c7b9",
+    pages: [
+      source.pages[0],
+      { number: 2, text: "Selected fellows must present their original transcript at joining." },
+    ],
+  };
+  const batch = localDraft(oldNotice);
+  expect(batch.entries).toHaveLength(3);
+  expect(batch.entries.every((entry) => entry.matched)).toBe(true);
+  const doc = batch.entries.find((entry) => entry.current.category === "document")!;
+  expect(requiresPdfCopy(review(oldNotice, doc, doc.current, "confirmed").current)).toBe(false);
 });

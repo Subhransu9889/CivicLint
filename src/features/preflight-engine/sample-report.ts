@@ -49,7 +49,7 @@ export function sampleFiles(run: SampleRun, runNumber: number) {
     ...run.results.filter(({ rule }) => rule.category === "document").map(({ rule }) =>
       [
         `${titles[rule.category]} · ${rule.severity} at ${rule.stage}`,
-        `Self-reported presence: ${transcriptStatus(run)}. No file inspected.`,
+        `Self-reported presence: ${transcriptStatus(run)}.`,
         `${rule.id} · Page ${rule.evidence.page}: “${rule.evidence.quote}”`,
       ].join("\n"),
     ),
@@ -69,6 +69,7 @@ export function sampleFiles(run: SampleRun, runNumber: number) {
     }),
     `Joining checklist · Original transcript: ${transcriptStatus(run)} (self-reported).`,
     "The sample notice specifies no submission channel or recipient.",
+    "Document contents require manual review.",
     "The issuing authority makes final decisions.",
   ].join("\n");
   return { report, checklist };

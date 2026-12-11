@@ -1,3 +1,4 @@
+import { checkDocumentPreparation } from "./document-preparation";
 import { test, expect } from "@playwright/test";
 test("inspect a failed check, correct facts and rerun into the report", async ({
   page,
@@ -85,7 +86,12 @@ test("download current results and retain email edits across reruns", async ({ p
   await page.getByRole("button", { name: "Rerun preflight" }).click();
   const checklist = await contents("Download checklist", "riverbend-sample-run-2-checklist.txt");
   expect(checklist).toContain("mandatory at joining");
-  expect(checklist).toContain("reported present. No file inspected.");
+  expect(checklist).toContain("Self-reported presence: reported present.");
   expect(checklist).toContain("DOC-001 · Page 2");
   expect(await contents("Download email draft", "riverbend-sample-run-2-email-draft.txt")).toBe("Please confirm where I should apply.");
+});
+
+test("prepare a guest document locally across reruns", async ({ page }) => {
+  await page.goto("/sample/preflight");
+  await checkDocumentPreparation(page, false);
 });

@@ -34,6 +34,7 @@ export default async function PreflightPage({
         <p key={i}>{text}</p>
       ))}
       <FactsForm
+        key={id}
         title={saved.title}
         id={id}
         revision={saved.revision}

@@ -1,7 +1,9 @@
 "use client";
 
 import { SavedExports } from "./saved-exports";
-import { useState } from "react";
+import { DocumentPreparation, useDocumentPreparation } from "@/components/workspace/document-preparation";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { factsSchema, type Facts } from "@/schemas/requirement";
 import {
@@ -29,19 +31,27 @@ function parseDraft(draft: Partial<Draft>): Facts {
 }
 const inputStyle = "block w-full rounded-md border border-border bg-white p-2";
 
-export function FactsForm({
-  id,
-  title,
-  revision,
-  entries,
-  run,
-}: {
+type FactsFormProps = {
   id: string;
   title: string;
   revision: number;
   entries: ReviewedRule[];
   run: SavedRun | null;
-}) {
+};
+
+export function FactsForm(props: FactsFormProps) {
+  const preparation = useDocumentPreparation(props.entries.filter((entry) => entry.matched).map((entry) => entry.current));
+  return (
+    <>
+      <DocumentPreparation preparation={preparation} source={(page) => `/applications/${props.id}#source-page-${page}`} />
+      <RevisionForm key={props.revision} {...props} checklist={preparation.checklist} />
+    </>
+  );
+}
+
+function RevisionForm({ id, title, revision, entries, run, checklist }: FactsFormProps & { checklist: string }) {
+  const router = useRouter();
+  const [refreshing, startTransition] = useTransition();
   const facts = run?.facts;
   const { register, control, handleSubmit, formState } = useForm<Draft>({
     defaultValues: {
@@ -85,7 +95,7 @@ export function FactsForm({
         body: JSON.stringify({ revision, facts: parsed.data }),
       });
       if (response.ok) {
-        window.location.reload();
+        startTransition(() => router.refresh());
         return;
       }
       if (response.status === 409) {
@@ -116,7 +126,7 @@ export function FactsForm({
           Saving records these answers and the check results in your account.
           Leave unknown answers blank.
         </p>
-        <fieldset disabled={formState.isSubmitting} className="space-y-3">
+        <fieldset disabled={formState.isSubmitting || refreshing} className="space-y-3">
           {fields.has("route") && (
             <label className="block">
               Academic route
@@ -230,7 +240,8 @@ export function FactsForm({
           revision={revision}
           title={title}
           entries={entries}
-          stale={!!stale || formState.isSubmitting}
+          checklist={checklist}
+          stale={!!stale || formState.isSubmitting || refreshing}
         />
       )}
     </>

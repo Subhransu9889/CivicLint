@@ -64,9 +64,11 @@ export function renderSavedExport(
         `Page ${result.page}: “${result.quote}”`,
       );
     }
+    if (batch.entries.some(({ current }) => current.category === "document"))
+      lines.push("", "Document contents require manual review.");
     lines.push("", "The issuing authority makes final decisions.");
   } else {
-    lines.push("Document presence is self-reported. No files were inspected.");
+    lines.push("Document presence is self-reported.");
     const documents = batch.entries.filter(
       ({ current }) => current.category === "document",
     );

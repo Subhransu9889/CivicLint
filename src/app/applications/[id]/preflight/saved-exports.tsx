@@ -15,12 +15,14 @@ export function SavedExports({
   title,
   entries,
   stale,
+  checklist,
 }: {
   id: string;
   revision: number;
   title: string;
   entries: ReviewedRule[];
   stale: boolean;
+  checklist: string;
 }) {
   const instructions = submissionInstructions(entries);
   const [draft, setDraft] = useState(() => emailDraft(title, entries));
@@ -47,7 +49,7 @@ export function SavedExports({
         return;
       }
       const text = kind === "email-draft" ? draft : await response.text();
-      downloadText(`civiclint-r${revision}-${kind}.txt`, text);
+      downloadText(`civiclint-r${revision}-${kind}.txt`, kind === "checklist" ? text + checklist : text);
     } catch {
       setMessage("Download failed. Your draft is still in this tab.");
     } finally {
