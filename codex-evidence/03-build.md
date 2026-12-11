@@ -63,3 +63,19 @@ Added a shared source-linked document picker to guest and saved preflight. The b
 ### Local PDF header check · 11 December 2026
 
 Revised the synthetic Riverbend notice, its PDF fingerprint and hand-labeled evidence together. Guest and saved checklists record the local PDF header result for the confirmed v2 joining clause. The selection stays in the browser. Replacing or removing a selection invalidates its outstanding read.
+
+### Saved preflight correction links · 11 December 2026
+
+Added direct links from failed and unresolved results to the relevant saved applicant input or requirement editor. The existing deterministic evaluator identifies the relevant branch of a compound rule. Native fragment navigation targets a form control or focusable requirement heading.
+
+### Find document clauses before sign-in · 11 December 2026
+
+Added a document filter to the shared notice review screen. It uses current classifications and retains the existing quotation, source link and correction controls. A user can record a missing document clause without providing personal files. The empty view points back to source pages and preserves incomplete-coverage warnings.
+
+### Source-confirmed document preparation · 11 December 2026
+
+Extended wording confirmation to document clauses that lack executable logic. The review, stage checklist and local file picker now support this route for custom notices. Applicable checks remain unresolved and edits clear the confirmation. Existing saved-workspace validation checks the confirmation against its cited page and revision history.
+
+### Applicant review of local files · 11 December 2026
+
+Added manual review choices to the shared guest and saved document picker. Checklist downloads now include the applicant's assessment alongside the filename and any local format result. Each selection has its own identity so replacing a file with one of the same name clears the previous assessment.

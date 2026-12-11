@@ -129,3 +129,37 @@ test("review, correct and recheck a cited proposal after PDF import", async ({
     "Quote matched",
   );
 });
+
+test("find and review document clauses before signing in", async ({ page }) => {
+  await page.goto("/import");
+  const picker = page.getByLabel("Choose a public PDF");
+  await picker.setInputFiles(sample);
+  await page.getByRole("button", { name: "Review sample proposals" }).click();
+  const area = page.getByRole("region", { name: "Requirement review" });
+  const filter = area.getByRole("checkbox", { name: /Documents only/ });
+  await filter.focus();
+  await page.keyboard.press("Space");
+  const items = area.getByRole("listitem");
+  await expect(items).toHaveCount(1);
+  await expect(items).toContainText("Provide a PDF copy of the transcript at joining");
+  await expect(items).toContainText("Proposed timing and priority: joining");
+  await expect(items.getByRole("link", { name: "Source page 2" })).toHaveAttribute("href", "#source-page-2");
+  await items.getByRole("button", { name: "Confirm interpretation" }).click();
+  await expect(items).toContainText("Confirmed by you");
+  await expect(items).not.toContainText("Proposed timing");
+  await filter.uncheck();
+  await expect(items).toHaveCount(3);
+
+  await picker.setInputFiles("tests/fixtures/pdf/mixed.pdf");
+  await area.getByRole("button", { name: "Find candidate clauses" }).click();
+  await filter.check();
+  await expect(area).toContainText("No clauses are currently classified as documents");
+  await expect(area).toContainText("incomplete on pages 2");
+  await area.getByRole("button", { name: "Add a missing document clause" }).click();
+  await area.getByLabel("Source quotation").fill("Fictional application requirements");
+  await area.getByRole("button", { name: "Add clause for review" }).click();
+  await expect(items).toHaveCount(1);
+  await expect(items).toContainText("Needs review");
+  await expect(items).toContainText("Quote matched");
+  await expect(filter).toHaveAccessibleName("Documents only (1)");
+});

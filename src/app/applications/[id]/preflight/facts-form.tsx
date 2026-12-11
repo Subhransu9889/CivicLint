@@ -7,6 +7,7 @@ import { useState, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { factsSchema, type Facts } from "@/schemas/requirement";
 import {
+  fieldsForBlocker,
   requestedFacts,
   savedEngineVersion,
   type ReviewedRule,
@@ -31,6 +32,29 @@ function parseDraft(draft: Partial<Draft>): Facts {
 }
 const inputStyle = "block w-full rounded-md border border-border bg-white p-2";
 
+const factLabels: Record<keyof Facts, string> = {
+  route: "academic route",
+  marksPercent: "aggregate percentage",
+  submittedAt: "submission time",
+  hasTranscript: "transcript answer",
+};
+
+function BlockerLinks({ id, entry, facts }: { id: string; entry: ReviewedRule; facts: Facts }) {
+  const fields = fieldsForBlocker(entry, facts);
+  if (!fields.size) {
+    return <a className="source-link" href={`/applications/${id}#requirement-${entry.current.id}`}>Review requirement {entry.current.id}</a>;
+  }
+  return (
+    <div className="flex flex-wrap gap-3">
+      {[...fields].map((field) => (
+        <a key={field} className="source-link" href={`#fact-${field}`}>
+          {facts[field] === undefined ? "Enter" : "Review"} {factLabels[field]}
+        </a>
+      ))}
+    </div>
+  );
+}
+
 type FactsFormProps = {
   id: string;
   title: string;
@@ -51,6 +75,7 @@ export function FactsForm(props: FactsFormProps) {
 
 function RevisionForm({ id, title, revision, entries, run, checklist }: FactsFormProps & { checklist: string }) {
   const router = useRouter();
+  const entriesById = new Map(entries.map((entry) => [entry.current.id, entry]));
   const [refreshing, startTransition] = useTransition();
   const facts = run?.facts;
   const { register, control, handleSubmit, formState } = useForm<Draft>({
@@ -130,7 +155,7 @@ function RevisionForm({ id, title, revision, entries, run, checklist }: FactsFor
           {fields.has("route") && (
             <label className="block">
               Academic route
-              <select className={inputStyle} {...register("route")}>
+              <select className={inputStyle} id="fact-route" {...register("route")}>
                 <option value="">Unknown</option>
                 <option value="graduate">Graduate</option>
                 <option value="undergraduate">Undergraduate</option>
@@ -146,7 +171,7 @@ function RevisionForm({ id, title, revision, entries, run, checklist }: FactsFor
                 max="100"
                 step="any"
                 className={inputStyle}
-                {...register("marksPercent")}
+                id="fact-marksPercent" {...register("marksPercent")}
               />
             </label>
           )}
@@ -156,7 +181,7 @@ function RevisionForm({ id, title, revision, entries, run, checklist }: FactsFor
               <input
                 className={inputStyle}
                 aria-describedby="zone-help"
-                {...register("submittedAt")}
+                id="fact-submittedAt" {...register("submittedAt")}
               />
               <small id="zone-help">
                 Use an explicit offset, for example 2027-03-15T16:59:00+05:30.
@@ -166,7 +191,7 @@ function RevisionForm({ id, title, revision, entries, run, checklist }: FactsFor
           {fields.has("hasTranscript") && (
             <label className="block">
               Original transcript (self-reported)
-              <select className={inputStyle} {...register("hasTranscript")}>
+              <select className={inputStyle} id="fact-hasTranscript" {...register("hasTranscript")}>
                 <option value="">Unknown</option>
                 <option value="present">Reported present</option>
                 <option value="absent">Reported absent</option>
@@ -212,25 +237,31 @@ function RevisionForm({ id, title, revision, entries, run, checklist }: FactsFor
                 assessing readiness.
               </p>
             )}
-            {run.results.map((result) => (
-              <article
-                key={result.id}
-                className="space-y-2 rounded-xl border border-border bg-white p-4"
-              >
-                <h3 className="font-semibold">
-                  {result.id} · {result.outcome.replaceAll("_", " ")} ·{" "}
-                  {result.severity}
-                </h3>
-                <p>{result.reason}</p>
-                <blockquote>{result.quote}</blockquote>
-                <a
-                  className="source-link"
-                  href={`/applications/${id}#source-page-${result.page}`}
+            {run.results.map((result) => {
+              const entry = entriesById.get(result.id);
+              return (
+                <article
+                  key={result.id}
+                  className="space-y-2 rounded-xl border border-border bg-white p-4"
                 >
-                  Source page {result.page}
-                </a>
-              </article>
-            ))}
+                  <h3 className="font-semibold">
+                    {result.id} · {result.outcome.replaceAll("_", " ")} ·{" "}
+                    {result.severity}
+                  </h3>
+                  <p>{result.reason}</p>
+                  {entry && (result.outcome === "FAIL" || result.outcome === "UNKNOWN") && (
+                    <BlockerLinks id={id} entry={entry} facts={run.facts} />
+                  )}
+                  <blockquote>{result.quote}</blockquote>
+                  <a
+                    className="source-link"
+                    href={`/applications/${id}#source-page-${result.page}`}
+                  >
+                    Source page {result.page}
+                  </a>
+                </article>
+              );
+            })}
           </>
         )}
       </section>

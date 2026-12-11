@@ -80,7 +80,9 @@ export function evaluateRequirement(
     return {
       outcome: "UNKNOWN",
       reason:
-        "Submission wording confirmed. Check manually that you followed the instruction.",
+        rule.category === "document"
+          ? "Document wording confirmed. Check the document manually against the cited requirement."
+          : "Submission wording confirmed. Check manually that you followed the instruction.",
     };
   if (rule.interpretation.status === "unsupported")
     return { outcome: "UNKNOWN", reason: rule.interpretation.reason };

@@ -97,3 +97,19 @@ Keep one filename per matched, confirmed document rule in client component state
 ### Riverbend PDF copy check
 
 Riverbend v2 adds a PDF transcript copy at joining. Enable the local header check only for its confirmed, page-matched joining clause. Prior versions and other notices retain manual format review. Read five bytes per selection and keep the result in browser state alongside the filename. Eligibility continues to use confirmed applicant facts.
+
+### Fixing saved preflight blockers
+
+Derive correction links from the current evaluated rule and saved facts. For conditional rules, take applicants to an unknown condition or the applicable consequence. For grouped rules, link the fields contributing to the outcome. Unmatched citations and rules awaiting interpretation lead to the individual requirement editor. Editing an answer hides the old results until rerun. These links require no changes to stored runs.
+
+### Document clauses during notice review
+
+Filter the existing requirement editors by the current document category. Keep citation checks, updates and source coverage warnings in the same review. Label proposed timing and priority explicitly. A reviewer can add a document passage under the filter without assigning executable logic. The filter is local to the open review and does not affect saving or preflight.
+
+### Manual document checks
+
+A reviewer can confirm a matched document quotation after checking its stage, priority and conditions. Reuse the existing source-confirmed state and revision history. The stage checklist includes the quotation and a manual-check reminder. An application-stage item remains unresolved even when the applicant selects a local file. Editing the clause clears confirmation.
+
+### Applicant review of a selected file
+
+Attach the applicant's manual review to the current local file selection and requirement. Keep it in the browser, export it as applicant-reported, and clear it on replacement or removal. A pending PDF header read can update only the format result for its own selection. Preflight continues to evaluate the saved facts and confirmed rules independently.

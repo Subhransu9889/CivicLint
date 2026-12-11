@@ -74,7 +74,7 @@ export function renderSavedExport(
     );
     for (const stage of ["application", "joining", "unconfirmed"] as const) {
       const items = documents.filter(({ matched, current }) =>
-        matched && current.review === "confirmed"
+        matched && current.review !== "needs_review"
           ? current.stage === stage
           : stage === "unconfirmed",
       );
@@ -91,6 +91,8 @@ export function renderSavedExport(
         const rule = entry.current;
         lines.push(citation(entry));
         if (stage === "unconfirmed") continue;
+        if (rule.review === "source_confirmed")
+          lines.push("Document wording confirmed. Check the document manually.");
         const check = run.results.find((result) => result.id === rule.id);
         lines.push(
           `${rule.severity} · Application-stage check: ${check?.outcome ?? "UNKNOWN"}`,

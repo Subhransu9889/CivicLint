@@ -56,10 +56,11 @@ function RuleEditor({
   const confirmation = confirmationFor(rule);
   return (
     <li className="space-y-3 rounded-xl border border-border bg-white p-5">
-      <h3 className="font-semibold">
+      <h3 id={`requirement-${rule.id}`} tabIndex={-1} className="font-semibold">
         {rule.id} · {rule.category}
       </h3>
       <p>
+        {rule.review === "needs_review" ? "Proposed timing and priority: " : ""}
         {rule.stage} · {rule.severity} ·{" "}
         {rule.review === "source_confirmed"
           ? "Source wording confirmed"
@@ -80,9 +81,15 @@ function RuleEditor({
         {rule.interpretation.status === "supported"
           ? describe(rule.interpretation.logic)
           : rule.review === "source_confirmed"
-            ? "This instruction is available with its citation. Following it requires a manual check."
+            ? rule.category === "document"
+              ? "This document is listed for preparation. Check its contents manually."
+              : "This instruction is available with its citation. Following it requires a manual check."
             : rule.interpretation.reason}
       </p>
+      {rule.category === "document" && confirmation === "source_confirmed" &&
+        entry.matched && rule.review === "needs_review" && (
+          <p>Check who needs this document, its stage and priority before adding it to the checklist.</p>
+        )}
       <div className="flex flex-wrap gap-2">
         <button
           className={button}
@@ -102,7 +109,7 @@ function RuleEditor({
               onClick={() => onChange(review(notice, entry, rule, "confirmed"))}
             >
               {confirmation === "source_confirmed"
-                ? "Confirm submission wording"
+                ? `Confirm ${rule.category} wording`
                 : "Confirm interpretation"}
             </button>
           )}
@@ -251,7 +258,9 @@ export function RequirementReview({
   const [batch, setBatch] = useState<ReturnType<typeof localDraft> | null>(
     initial?.batch ?? null,
   );
-  const [adding, setAdding] = useState(false);
+  const [adding, setAdding] = useState<"document" | "submission" | null>(null);
+  const [documentsOnly, setDocumentsOnly] = useState(false);
+  const documents = batch?.entries.filter(({ current }) => current.category === "document") ?? [];
   const sample = isCuratedSample(notice.hash);
   return (
     <section
@@ -285,7 +294,7 @@ export function RequirementReview({
             {batch.entries.some(
               (e) => e.current.review === "source_confirmed",
             ) &&
-              ` · ${batch.entries.filter((e) => e.current.review === "source_confirmed").length} source-confirmed instructions`}
+              ` · ${batch.entries.filter((e) => e.current.review === "source_confirmed").length} with confirmed source wording`}
           </p>
           {batch.concerns.map((text) => (
             <p key={text}>{text}</p>
@@ -304,8 +313,26 @@ export function RequirementReview({
               initial={initial}
             />
           )}
+          <div className="space-y-2">
+            <label className="inline-flex cursor-pointer items-center gap-2">
+              <input
+                type="checkbox"
+                disabled={adding !== null}
+                checked={documentsOnly}
+                onChange={(event) => setDocumentsOnly(event.target.checked)}
+              />
+              Documents only ({documents.length})
+            </label>
+            {documentsOnly && (
+              <p role="status">
+                {documents.length
+                  ? "Use the source pages to check who needs each document, its format and timing. Turn off this filter to review exceptions in other clauses."
+                  : "No clauses are currently classified as documents. Check the source pages for attachments and conditions."}
+              </p>
+            )}
+          </div>
           <ol className="space-y-4">
-            {batch.entries.map((entry) => (
+            {(documentsOnly ? documents : batch.entries).map((entry) => (
               <RuleEditor
                 key={entry.current.id}
                 entry={entry}
@@ -322,8 +349,8 @@ export function RequirementReview({
             ))}
           </ol>
           {batch.entries.length < 80 && (
-            <button className={button} onClick={() => setAdding(!adding)}>
-              {adding ? "Cancel addition" : "Add a missing clause"}
+            <button className={button} onClick={() => setAdding(adding ? null : documentsOnly ? "document" : "submission")}>
+              {adding ? "Cancel addition" : documentsOnly ? "Add a missing document clause" : "Add a missing clause"}
             </button>
           )}
           {adding && (
@@ -339,7 +366,7 @@ export function RequirementReview({
                   notice,
                   "MAN-" + String(batch.entries.length + 1).padStart(3, "0"),
                   {
-                    category: "submission",
+                    category: adding,
                     stage: "application",
                     severity: "mandatory",
                     evidence: { page, quote },
@@ -351,7 +378,7 @@ export function RequirementReview({
                   },
                 );
                 setBatch({ ...batch, entries: [...batch.entries, entry] });
-                setAdding(false);
+                setAdding(null);
               }}
             >
               <label>

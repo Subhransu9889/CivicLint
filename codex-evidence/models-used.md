@@ -15,3 +15,11 @@
 10 December 2026 · Codex (GPT-6 family, exact identifier unknown) implemented and tested browser-local document preparation. This feature uses no runtime model.
 
 11 December 2026 · Codex (GPT-6 family, exact identifier unknown) implemented and tested the Riverbend PDF header check. The feature uses no runtime model.
+
+11 December 2026 · Codex (GPT-6 family, exact identifier unknown) implemented and tested saved preflight correction links. The links use the existing deterministic evaluator.
+
+11 December 2026 · Codex (GPT-6 family, exact identifier unknown) implemented and tested document filtering in notice review. No runtime model calls.
+
+11 December 2026 · Codex (GPT-6 family, exact identifier unknown) implemented and tested document wording confirmation for custom notices. No runtime model calls.
+
+11 December 2026 · Codex (GPT-6 family, exact identifier unknown) implemented and tested local applicant review of selected files. No runtime model calls.

@@ -34,6 +34,35 @@ export function requestedFacts(entries: ReviewedRule[], facts: Facts) {
   return fields;
 }
 
+// Follow the branch responsible for the current outcome. A known condition
+// only selects a branch; its fields need no correction for that reason.
+export function fieldsForBlocker(entry: ReviewedRule, facts: Facts) {
+  const fields = new Set<keyof Facts>();
+  const { current } = entry;
+  if (!entry.matched || current.review !== "confirmed" ||
+      current.stage !== "application" || current.interpretation.status !== "supported")
+    return fields;
+
+  function visit(logic: Logic) {
+    if ("field" in logic) fields.add(logic.field);
+    else if ("children" in logic) {
+      const outcome = evaluateLogic(logic, facts);
+      for (const child of logic.children) {
+        if (evaluateLogic(child, facts) === outcome) visit(child);
+      }
+    } else if (logic.op === "not") visit(logic.child);
+    else if (logic.op === "if_then") {
+      const condition = evaluateLogic(logic.condition, facts);
+      if (condition === "UNKNOWN") visit(logic.condition);
+      if (condition === "PASS") visit(logic.consequence);
+    }
+  }
+  const logic = current.interpretation.logic;
+  const outcome = evaluateLogic(logic, facts);
+  if (outcome === "FAIL" || outcome === "UNKNOWN") visit(logic);
+  return fields;
+}
+
 export function evaluateSaved(
   batch: ReviewBatch,
   facts: Facts,

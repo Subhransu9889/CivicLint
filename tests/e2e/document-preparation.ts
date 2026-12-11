@@ -27,15 +27,25 @@ export async function checkDocumentPreparation(page: Page, saved: boolean) {
     for await (const chunk of stream) chunks.push(chunk);
     return Buffer.concat(chunks).toString();
   }
+  const review = section.getByLabel(/Your manual review/);
+  await expect(review).toHaveValue("unchecked");
+  await review.selectOption("issue");
   await rerun.click();
+  await expect(review).toHaveValue("issue");
   const selected = await checklist();
   expect(selected).toContain("Selected file: " + name);
   expect(selected).toContain("PDF header missing");
-  expect(selected).toContain("Contents require manual review.");
+  expect(selected).toContain("Applicant review: I found an issue.");
   expect(selected).not.toContain(buffer.toString());
   await picker.setInputFiles({ name, mimeType: "application/pdf", buffer: Buffer.concat([Buffer.from("%PDF-"), buffer]) });
   await expect(section.getByRole("status")).toContainText("PDF header found");
-  expect(await checklist()).toContain("PDF header found");
+  await expect(review).toHaveValue("unchecked");
+  const replaced = await checklist();
+  expect(replaced).toContain("PDF header found");
+  expect(replaced).toContain("Contents require manual review.");
+  expect(replaced).not.toContain("I found an issue");
+  await review.selectOption("checked");
+  expect(await checklist()).toContain("Applicant review: I checked the file against the notice.");
   await section.getByRole("button", { name: /Remove file/ }).click();
   await expect(picker).toBeFocused();
   await rerun.click();
@@ -43,6 +53,7 @@ export async function checkDocumentPreparation(page: Page, saved: boolean) {
   const removed = await checklist();
   expect(removed).toContain("No file selected");
   expect(removed).not.toContain(name);
+  expect(removed).not.toContain("Applicant review:");
   await picker.setInputFiles({ name, mimeType: "application/pdf", buffer });
   await page.reload();
   await expect(section.getByRole("status")).toHaveText("No file selected");

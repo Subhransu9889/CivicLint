@@ -45,6 +45,10 @@ Choose **Import a notice** on the home page. Select or drop a text-based public 
 
 The browser reads the file locally. Opening another file or reloading clears the preview. Intake accepts files up to 8 MiB and 80 pages, with a 30-second time limit and a 500,000-character output budget including separators. Blank, image-only, and unreadable pages require manual review. Tables, reading order, images and text recognition errors may need review even when every page contains text. After import, select **Find candidate clauses** to start local review. The exact Riverbend sample instead offers **Review sample proposals**, using its hand-labeled requirements. Open a citation, compare the interpretation with the surrounding page, and confirm or correct it. A correction resets confirmation and preserves the original in review history. You can add a missing clause manually. Imported reviews stay in memory until you explicitly save them. Guest preflight still uses its separate fictional application.
 
+To find what paperwork a notice mentions, open **Import a notice**, select the public PDF, start clause review and choose **Documents only**. Read each quotation and follow its source page to check who needs the document, its format and its timing. Suggested timing and priority need review. Other clauses can contain exceptions, so turn the filter off to check the whole notice. Use **Add a missing document clause** to record a passage the search missed. This works before sign-in.
+
+For a custom document clause, compare the quote, stage and priority with the notice, then choose **Confirm document wording**. Save the review and open **Applicant facts and preflight** to prepare the document and download the checklist after a run. The checklist includes the citation. Checking the actual document against those instructions remains a manual step.
+
 ## Save and resume a review
 
 With accounts configured and the development database migrated, open **Import a notice**, start the requirement review and choose **Save review**. If you started as a guest, use the sign-in link in a new tab and return to the original tab. Saving sends the filename, extracted public source pages, source fingerprint, review proposals and revision history to your account. The original PDF stays on your device.
@@ -74,3 +78,9 @@ When a submission clause matches its cited page, choose **Confirm submission wor
 On the guest or saved preflight page, choose a file beside a confirmed document requirement. Open its source citation to check what the issuer asks for at application or joining. For the revised Riverbend joining clause, CivicLint reads the first five bytes locally and reports whether the PDF header is present. Other formats require manual review. The filename and result appear in the downloaded checklist. A matching header cannot establish readability, contents or authenticity. Choosing a file leaves your self-reported answers and eligibility results unchanged.
 
 Selections survive a preflight rerun and clear when you leave or reload the page. The checklist you download includes selected filenames, so review it before sharing. Use **Remove file** to omit a name from subsequent downloads. Document contents and authenticity require manual review.
+
+After selecting a file, use **Your manual review** to record that you checked it against the notice or found an issue. The downloaded checklist labels this as your assessment. It survives a preflight rerun in the same tab. Replacing or removing the file, leaving the page, or reloading clears the assessment. File format checks and eligibility outcomes are evaluated separately.
+
+### Resolve a saved preflight check
+
+Follow the link beneath a failed or unresolved check. **Enter** takes you to a missing answer. **Review** takes you to a recorded answer or the cited requirement in the review editor. Correct an inaccurate answer or review the source, save your changes and rerun preflight to see the updated outcome.

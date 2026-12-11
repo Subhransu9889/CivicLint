@@ -4,6 +4,7 @@ import {
 } from "../../src/features/preflight-engine/saved-export";
 import {
   evaluateSaved,
+  fieldsForBlocker,
   requestedFacts,
 } from "../../src/features/preflight-engine/saved";
 import { review } from "../../src/features/requirement-compiler/compile";
@@ -176,4 +177,45 @@ it("confirms submission wording independently of execution and invalidates it on
       }),
     ).toBeNull();
   }
+});
+
+it("directs a blocker to the relevant answer or to evidence review", () => {
+  const entry = localDraft(notice).entries.find((entry) => entry.current.category === "eligibility")!;
+  expect([...fieldsForBlocker(entry, {})]).toEqual([]);
+  const confirmed = review(notice, entry, entry.current, "confirmed");
+  expect([...fieldsForBlocker(confirmed, {})]).toEqual(["route"]);
+  expect([...fieldsForBlocker(confirmed, { route: "undergraduate", marksPercent: 69 })]).toEqual(["marksPercent"]);
+  expect([...fieldsForBlocker(confirmed, { route: "graduate" })]).toEqual([]);
+  expect([...fieldsForBlocker({ ...confirmed, matched: false }, {})]).toEqual([]);
+  confirmed.current.interpretation = {
+    status: "supported",
+    logic: { op: "all", children: [
+      { op: "exists", field: "hasTranscript" },
+      { op: "not", child: { op: "equals", field: "route", value: "graduate" } },
+    ] },
+  };
+  expect([...fieldsForBlocker(confirmed, { route: "graduate" })]).toEqual(["route"]);
+  expect([...fieldsForBlocker(confirmed, { route: "undergraduate" })]).toEqual(["hasTranscript"]);
+});
+
+it("lists source-confirmed documents by stage while leaving compliance unresolved", () => {
+  const quote = "Attach a certificate to the application.";
+  const source = { hash: "c".repeat(64), pages: [{ number: 1, text: quote }] };
+  const batch = localDraft(source);
+  const proposal = batch.entries[0];
+  const confirmed = review(source, proposal, proposal.current, "confirmed");
+  batch.entries = [confirmed];
+  expect(confirmed.current.review).toBe("source_confirmed");
+  expect(checkReview(source, batch)?.entries[0].matched).toBe(true);
+  expect(requestedFacts(batch.entries, {}).size).toBe(0);
+  const run = evaluateSaved(batch, {}, 2, "2026-12-11T00:00:00Z");
+  expect(run.results[0]).toMatchObject({ outcome: "UNKNOWN", reason: expect.stringContaining("manually") });
+  const checklist = renderSavedExport("checklist", "Example", batch, run);
+  expect(checklist).toContain(`At application\nREQ-001 · Page 1: “${quote}”`);
+  expect(checklist).toContain("Document wording confirmed. Check the document manually.");
+  const corrected = review(source, confirmed, { ...confirmed.current, stage: "joining" }, "corrected");
+  expect(corrected.current.review).toBe("needs_review");
+  batch.entries = [review(source, corrected, corrected.current, "confirmed")];
+  expect(evaluateSaved(batch, {}, 3, run.evaluatedAt).results[0].outcome).toBe("NOT_APPLICABLE");
+  expect(checkReview({ ...source, pages: [{ number: 1, text: "Other wording" }] }, batch)).toBeNull();
 });

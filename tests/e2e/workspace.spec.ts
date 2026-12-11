@@ -262,7 +262,19 @@ test("save, resume, isolate revisions and delete an owned review", async ({
   await page
     .getByRole("link", { name: "Open preflight for riverbend.pdf" })
     .click();
-  await page.getByRole("link", { name: "Back to saved review" }).click();
+  const fix = page.getByRole("link", { name: "Review aggregate percentage" });
+  await fix.focus();
+  await page.keyboard.press("Enter");
+  const score = page.getByLabel("Aggregate percentage");
+  await expect(score).toBeFocused();
+  await score.fill("70");
+  await expect(fix).toHaveCount(0);
+  await page.getByRole("button", { name: "Save facts and run preflight" }).click();
+  await expect(page.getByRole("heading", { name: /REQ-002 · PASS/ })).toBeVisible();
+  const reviewLink = page.getByRole("link", { name: "Review requirement REQ-003" });
+  await reviewLink.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { name: /REQ-003 · document/ })).toBeFocused();
   await page.getByRole("button", { name: "Delete review" }).click();
   await page.getByRole("button", { name: "Confirm deletion" }).click();
   await expect(page).toHaveURL(/\/dashboard$/);
@@ -338,4 +350,46 @@ test("prepare a confirmed saved document locally across reruns", async ({ page, 
   await page.getByRole("link", { name: "Open saved review" }).click();
   await page.getByRole("link", { name: "Applicant facts and preflight" }).click();
   await checkDocumentPreparation(page, true);
+});
+
+test("prepare a custom document from confirmed source wording", async ({ page, browser, baseURL }) => {
+  test.skip(process.env.AUTH_E2E !== "1", "Requires disposable migrated PostgreSQL.");
+  test.setTimeout(120_000);
+  await account(page.request, new URL(baseURL!).origin);
+  const fixture = await browser.newPage();
+  const quote = "Attach a certificate to the application.";
+  await fixture.setContent(`<p>${quote}</p>`);
+  const pdf = await fixture.pdf();
+  await fixture.close();
+  await page.goto("/import");
+  await page.getByLabel("Choose a public PDF").setInputFiles({
+    name: "synthetic-certificate-notice.pdf", mimeType: "application/pdf", buffer: pdf,
+  });
+  await page.getByRole("button", { name: "Find candidate clauses" }).click();
+  await page.getByRole("checkbox", { name: /Documents only/ }).check();
+  await page.getByRole("button", { name: "Confirm document wording" }).click();
+  await page.getByRole("button", { name: "Save review", exact: true }).click();
+  await page.getByRole("link", { name: "Open saved review" }).click();
+  await expect(page.getByText("1 with confirmed source wording", { exact: false })).toBeVisible();
+  await page.getByRole("link", { name: "Applicant facts and preflight" }).click();
+  const documents = page.getByRole("region", { name: "Prepare your documents" });
+  await expect(documents).toContainText(quote);
+  await documents.getByLabel("Choose a file for REQ-001").setInputFiles({
+    name: "fictional-certificate.txt", mimeType: "text/plain", buffer: Buffer.from("fictional"),
+  });
+  await documents.getByLabel("Your manual review for REQ-001").selectOption("checked");
+  await page.getByRole("button", { name: "Save facts and run preflight" }).click();
+  const result = page.getByRole("article").filter({ hasText: "REQ-001 · UNKNOWN" });
+  await expect(result).toContainText("Check the document manually");
+  const pending = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download document checklist" }).click();
+  const stream = await (await pending).createReadStream();
+  if (!stream) throw new Error("Missing checklist stream");
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream) chunks.push(chunk);
+  const list = Buffer.concat(chunks).toString();
+  expect(list).toContain(`At application\nREQ-001 · Page 1: “${quote}”`);
+  expect(list).toContain("Application-stage check: UNKNOWN");
+  expect(list).toContain("Applicant review: I checked the file against the notice.");
+  expect(list).toContain("Selected file: fictional-certificate.txt. Check the format manually.");
 });

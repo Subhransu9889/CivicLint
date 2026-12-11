@@ -68,7 +68,10 @@ export async function parseNotice(
               throw new IntakeError(
                 "This notice exceeds the extracted text limit. Choose a shorter PDF.",
               );
-            chunks.push(item.str, item.hasEOL ? "\n" : " ");
+            // PDF.js emits word spaces inside text items. A font change can
+            // split one word across items, including around a ligature.
+            chunks.push(item.str);
+            if (item.hasEOL) chunks.push("\n");
           }
         }
         page.cleanup();

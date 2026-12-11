@@ -77,3 +77,19 @@ Lint, typecheck, 58 Vitest tests, the production build and all 28 Playwright cas
 ### Riverbend PDF header · 11 December 2026
 
 The production build and all 28 desktop and emulated-mobile Playwright cases passed with installed Chrome and disposable PostgreSQL. Guest and signed-in journeys selected a mislabeled file, downloaded its missing-header result, replaced it with a file starting with %PDF-, and downloaded the updated result. Both selection and removal were exercised across reruns. The database was stopped after the run. Following the browser run, the original sample fingerprint was also retained for older imports. Lint, typecheck and all 60 Vitest tests passed, including old-notice compatibility and confirmed-clause gating.
+
+### Saved preflight correction links · 11 December 2026
+
+Lint, typecheck, 61 Vitest tests, the production build and all 28 Playwright cases passed. The signed-in journey used Enter to reach the percentage input, corrected the synthetic answer, reran the check, observed PASS, and used Enter to focus a specific unresolved requirement in its editor. Chrome covered desktop and emulated mobile viewports against disposable local PostgreSQL. Unit tests covered conditional applicability, missing facts, negation, conjunction and unmatched evidence.
+
+### Find document clauses before sign-in · 11 December 2026
+
+Lint, typecheck, all 61 Vitest tests, the production build, and all 30 Playwright cases passed. The added browser journey used the keyboard to filter the Riverbend review, inspected the transcript quote and page link, confirmed its interpretation and restored the full list. On a mixed readable/image-only PDF it checked the empty document list and incomplete coverage, then added a matched clause for manual review. Chrome covered desktop and emulated mobile viewports. The disposable PostgreSQL cluster stopped after the suite.
+
+### Source-confirmed document preparation · 11 December 2026
+
+Lint, typecheck, the production build and 62 Vitest tests passed. In the first browser run the new desktop and mobile tests exposed an inserted space around the fi ligature in “certificate”. The importer now preserves PDF.js text-item spacing and explicit line endings. All 32 Playwright cases passed on rerun with disposable PostgreSQL and installed Chrome. Both desktop and emulated mobile exercised a custom PDF, saved wording confirmation, local file selection and a checklist download with the exact quote, filename and unresolved application check. Unit checks covered citation mismatch, editing and joining-stage applicability.
+
+### Applicant review of selected files · 11 December 2026
+
+Lint, typecheck, the production build, 62 Vitest tests and all 32 Playwright cases passed. Guest and signed-in tests at desktop and emulated mobile sizes recorded an issue, reran preflight, inspected the downloaded checklist, replaced the file under the same name and verified the assessment reset. They then recorded a completed manual check, removed the file and verified its review disappeared from subsequent downloads. The custom-notice test exported an applicant-checked certificate alongside an UNKNOWN automated result. The disposable database stopped after the run.

@@ -116,5 +116,7 @@ export type Requirement = z.infer<typeof requirementSchema>;
 
 export function confirmationFor(rule: Requirement) {
   if (rule.interpretation.status === "supported") return "confirmed";
-  return rule.category === "submission" ? "source_confirmed" : null;
+  return rule.category === "submission" || rule.category === "document"
+    ? "source_confirmed"
+    : null;
 }
