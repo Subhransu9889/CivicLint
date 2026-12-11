@@ -1,4 +1,5 @@
 import {
+  noticeChecklist,
   renderSavedExport,
   submissionInstructions,
 } from "../../src/features/preflight-engine/saved-export";
@@ -218,4 +219,50 @@ it("lists source-confirmed documents by stage while leaving compliance unresolve
   batch.entries = [review(source, corrected, corrected.current, "confirmed")];
   expect(evaluateSaved(batch, {}, 3, run.evaluatedAt).results[0].outcome).toBe("NOT_APPLICABLE");
   expect(checkReview({ ...source, pages: [{ number: 1, text: "Other wording" }] }, batch)).toBeNull();
+});
+
+it("exports an import review with current citations and coverage before any applicant run", () => {
+  const batch = localDraft(notice);
+  const doc = batch.entries.find((entry) => entry.current.category === "document")!;
+  const confirmed = review(notice, doc, doc.current, "confirmed");
+  const citation = `${doc.current.id} · Page 2: “${doc.current.evidence.quote}”`;
+  expect(noticeChecklist("notice.pdf", batch)).toContain("Awaiting requirement review\n" + citation);
+  batch.entries = [confirmed];
+  batch.unreadablePages = [3];
+  batch.concerns = ["Check the appendix."];
+  const contents = noticeChecklist("notice\ncopy.pdf", batch);
+  expect(contents).toContain("notice copy.pdf\nNotice SHA-256: " + notice.hash);
+  expect(contents).toContain("At joining\n" + citation + "\nmandatory");
+  expect(contents).toContain("unreadable pages: 3");
+  expect(contents).toContain("Check the appendix.");
+  expect(contents).not.toContain("Application-stage check:");
+  const wrong = review(notice, confirmed, {
+    ...confirmed.current, evidence: { ...confirmed.current.evidence, page: 1 },
+  }, "corrected");
+  batch.entries = [wrong];
+  expect(noticeChecklist("notice.pdf", batch)).toContain("Quotation does not match the cited page.");
+});
+
+it("preserves deadline and exception context in notice and saved checklists", () => {
+  const deadline = "Submit before 17:00 on 15 March.";
+  const exception = "Applicants are exempt from providing a transcript if selected previously.";
+  const source = { hash: "e".repeat(64), pages: [{ number: 1, text: deadline + "\n" + exception }] };
+  const batch = localDraft(source);
+  const open = batch.entries.find((e) => e.current.category === "deadline")!;
+  const exempt = batch.entries.find((e) => e.current.category === "exception")!;
+  const question = "Which timezone applies to the submission cutoff?";
+  batch.entries = [
+    review(source, open, { ...open.current, interpretation: { status: "unsupported", reason: question } }, "corrected"),
+    review(source, exempt, { ...exempt.current, evidence: { page: 2, quote: exception } }, "corrected"),
+  ];
+  const run = evaluateSaved(batch, {}, 1, "2026-12-11T00:00:00Z");
+  for (const list of [noticeChecklist("notice.pdf", batch), renderSavedExport("checklist", "notice.pdf", batch, run)]) {
+    expect(list).toContain(`Deadline · Needs review\n${open.current.id} · Page 1: “${deadline}”\nFor review: ${question}`);
+    expect(list).toContain(`Exception · Needs review\n${exempt.current.id} · Page 2: “${exception}”\nQuotation does not match the cited page.`);
+    expect(list).not.toContain("UTC");
+  }
+  const curated = localDraft(notice);
+  const due = curated.entries.find((e) => e.current.category === "deadline")!;
+  curated.entries = [review(notice, due, due.current, "confirmed")];
+  expect(noticeChecklist("notice.pdf", curated)).toContain("Deadline · Confirmed interpretation · application");
 });

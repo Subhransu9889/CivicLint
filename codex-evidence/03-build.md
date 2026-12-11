@@ -79,3 +79,15 @@ Extended wording confirmation to document clauses that lack executable logic. Th
 ### Applicant review of local files · 11 December 2026
 
 Added manual review choices to the shared guest and saved document picker. Checklist downloads now include the applicant's assessment alongside the filename and any local format result. Each selection has its own identity so replacing a file with one of the same name clears the previous assessment.
+
+### Import-review checklist · 11 December 2026
+
+Added a local checklist download to import review, using the existing text downloader and shared stage grouping. It records current document citations and source gaps before applicant facts are collected.
+
+### Deadline and exception context · 11 December 2026
+
+Extended the shared checklist formatter so imported and saved notices retain deadline and exception passages alongside the paperwork list. Conflicting or incomplete dates stay in their source wording for review.
+
+### Import progression · 11 December 2026
+
+Moved the review action above extracted page text, unified the action label for sample and custom notices, and provided an actionable empty-text state. Added direct navigation to preflight after an import review is saved.

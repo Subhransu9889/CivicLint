@@ -93,3 +93,15 @@ Lint, typecheck, the production build and 62 Vitest tests passed. In the first b
 ### Applicant review of selected files · 11 December 2026
 
 Lint, typecheck, the production build, 62 Vitest tests and all 32 Playwright cases passed. Guest and signed-in tests at desktop and emulated mobile sizes recorded an issue, reran preflight, inspected the downloaded checklist, replaced the file under the same name and verified the assessment reset. They then recorded a completed manual check, removed the file and verified its review disappeared from subsequent downloads. The custom-notice test exported an applicant-checked certificate alongside an UNKNOWN automated result. The disposable database stopped after the run.
+
+### Import-review checklist · 11 December 2026
+
+Lint, typecheck, the production build, 63 Vitest checks and all 32 Playwright cases passed. A signed-out browser at desktop and emulated mobile sizes downloaded the reviewed Riverbend checklist and verified its filename, fingerprint, joining-stage quotation and page. Unit tests covered unconfirmed and corrected clauses, a wrong-page quote, unreadable pages and source concerns. The full suite exercised existing saved exports against disposable PostgreSQL.
+
+### Checklist deadline and exception context · 11 December 2026
+
+Lint, typecheck, production build, 64 Vitest tests and all 32 Playwright cases passed. A unit test exercised a timezone question, mismatched exception citation and confirmed deadline. The signed-out Riverbend download included its unconfirmed deadline despite the document filter. After adding assertions for the confirmed deadline in the signed-in download, both desktop and emulated-mobile workspace cases passed again against disposable local PostgreSQL.
+
+### Import progression · 11 December 2026
+
+Lint, typecheck, the production build, 64 Vitest tests and all 32 Playwright cases passed. Desktop and emulated-mobile Chrome checks verified that the review button precedes the first extracted page, partial imports allow review, image-only imports open the replacement picker, and a newly saved review links directly to preflight. The browser suite used disposable local PostgreSQL.

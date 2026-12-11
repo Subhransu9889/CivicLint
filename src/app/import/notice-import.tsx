@@ -17,6 +17,7 @@ export function NoticeImport({
 }: {
   accountsEnabled: boolean;
 }) {
+  const picker = useRef<HTMLInputElement>(null);
   const active = useRef<AbortController | null>(null);
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
@@ -79,6 +80,7 @@ export function NoticeImport({
           Drop a file here or use the picker. Up to 8 MiB and 80 pages.
         </p>
         <input
+          ref={picker}
           id="notice-file"
           type="file"
           accept=".pdf,application/pdf"
@@ -109,17 +111,24 @@ export function NoticeImport({
               pages in the original notice or choose a text-based copy.
             </p>
           )}
-          <p>
-            Check the extracted text against the original, including tables and
-            images. Eligibility has not been evaluated.
-          </p>
+          {result.pages.some((page) => !page.issue && page.text.trim()) ? (
+            <RequirementReview
+              key={result.hash}
+              notice={result}
+              title={result.name}
+              accountsEnabled={accountsEnabled}
+            />
+          ) : (
+            <div className="space-y-3">
+              <p>Review needs readable text. Choose a PDF with selectable text to continue.</p>
+              <button type="button" className="cta" onClick={() => picker.current?.click()}>
+                Choose another PDF
+              </button>
+            </div>
+          )}
+          <h2 className="text-2xl font-semibold">Extracted pages</h2>
+          <p>Compare this text with the original notice, including tables and images.</p>
           <SourcePages notice={result} />
-          <RequirementReview
-            key={result.hash}
-            notice={result}
-            title={result.name}
-            accountsEnabled={accountsEnabled}
-          />
         </section>
       )}
     </>

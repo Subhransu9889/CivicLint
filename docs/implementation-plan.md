@@ -113,3 +113,15 @@ A reviewer can confirm a matched document quotation after checking its stage, pr
 ### Applicant review of a selected file
 
 Attach the applicant's manual review to the current local file selection and requirement. Keep it in the browser, export it as applicant-reported, and clear it on replacement or removal. A pending PDF header read can update only the format result for its own selection. Preflight continues to evaluate the saved facts and confirmed rules independently.
+
+### Checklist from an imported notice
+
+Generate a plain-text checklist from the current in-memory import review before sign-in or preflight. Reuse the stage grouping and coverage warnings from saved exports. Retain unconfirmed clauses for review, explicitly flag citation mismatches, and identify the PDF by fingerprint. Saved workspace exports continue to require a current run and an owner-scoped server read.
+
+### Deadline and exception context in checklists
+
+Include each recorded deadline and exception once after the document groups in import and saved-workspace checklists. Preserve the quotation and cited page, carry forward unresolved interpretation questions, and mark citation mismatches. Only confirmed, matched clauses receive a confirmed stage label. A notice-wide deadline can have narrower applicability, so the export makes no inferred association with individual documents.
+
+### Next action after importing
+
+Put the requirement review before the page-by-page preview so the length of a notice cannot bury the next action. A readable or partially readable import offers Continue to requirements. An entirely unreadable import offers a replacement picker. A successfully saved import links directly to applicant facts and preflight while its review is current.

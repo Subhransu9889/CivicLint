@@ -14,7 +14,12 @@ test("inspect a local notice, its page order and fingerprint", async ({
   await expect(page.getByRole("status")).toHaveText(
     "Text found on 2 of 2 pages.",
   );
+  const next = page.getByRole("button", { name: "Continue to requirements" });
+  await expect(next).toBeVisible();
   const pages = page.getByRole("article");
+  expect(await next.evaluate((button) =>
+    Boolean(button.compareDocumentPosition(document.querySelector("article")!) & Node.DOCUMENT_POSITION_FOLLOWING),
+  )).toBe(true);
   await expect(pages.nth(0)).toContainText("at least 70 percent");
   await expect(pages.nth(1)).toContainText("original transcript");
   await page.getByText("Source fingerprint").click();
@@ -37,6 +42,14 @@ test("flag mixed and image-only notices, reject invalid files and recover", asyn
     await input.setInputFiles(`tests/fixtures/pdf/${name}.pdf`);
     await expect(page.getByRole("status")).toContainText(coverage);
     await expect(page.getByText("Incomplete source coverage.")).toBeVisible();
+    if (name === "image-only") {
+      await expect(page.getByRole("button", { name: "Continue to requirements" })).toHaveCount(0);
+      const chooser = page.waitForEvent("filechooser");
+      await page.getByRole("button", { name: "Choose another PDF" }).click();
+      await chooser;
+    } else {
+      await expect(page.getByRole("button", { name: "Continue to requirements" })).toBeEnabled();
+    }
     await expect(page.getByRole("article").last()).toContainText(
       "No readable text",
     );
@@ -98,7 +111,7 @@ test("review, correct and recheck a cited proposal after PDF import", async ({
 }) => {
   await page.goto("/import");
   await page.getByLabel("Choose a public PDF").setInputFiles(sample);
-  await page.getByRole("button", { name: "Review sample proposals" }).click();
+  await page.getByRole("button", { name: "Continue to requirements" }).click();
   const area = page.getByRole("region", { name: "Requirement review" });
   const rule = area
     .getByRole("listitem")
@@ -117,7 +130,7 @@ test("review, correct and recheck a cited proposal after PDF import", async ({
   await page
     .getByLabel("Choose a public PDF")
     .setInputFiles("tests/fixtures/pdf/mixed.pdf");
-  await area.getByRole("button", { name: "Find candidate clauses" }).click();
+  await area.getByRole("button", { name: "Continue to requirements" }).click();
   await expect(area).toContainText("incomplete on pages 2");
   await expect(area).not.toContainText("Review history");
   await area.getByRole("button", { name: "Add a missing clause" }).click();
@@ -134,7 +147,7 @@ test("find and review document clauses before signing in", async ({ page }) => {
   await page.goto("/import");
   const picker = page.getByLabel("Choose a public PDF");
   await picker.setInputFiles(sample);
-  await page.getByRole("button", { name: "Review sample proposals" }).click();
+  await page.getByRole("button", { name: "Continue to requirements" }).click();
   const area = page.getByRole("region", { name: "Requirement review" });
   const filter = area.getByRole("checkbox", { name: /Documents only/ });
   await filter.focus();
@@ -147,11 +160,27 @@ test("find and review document clauses before signing in", async ({ page }) => {
   await items.getByRole("button", { name: "Confirm interpretation" }).click();
   await expect(items).toContainText("Confirmed by you");
   await expect(items).not.toContainText("Proposed timing");
+  const pending = page.waitForEvent("download");
+  await area.getByRole("button", { name: "Download notice checklist" }).click();
+  const file = await pending;
+  const hash = createHash("sha256").update(readFileSync(sample)).digest("hex");
+  expect(file.suggestedFilename()).toBe(`civiclint-notice-${hash.slice(0, 12)}-checklist.txt`);
+  const stream = await file.createReadStream();
+  if (!stream) throw new Error("Missing notice checklist");
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream) chunks.push(chunk);
+  const contents = Buffer.concat(chunks).toString();
+  expect(contents).toContain("Notice SHA-256: " + hash);
+  expect(contents).toContain("At joining\nREQ-003 · Page 2:");
+  expect(contents).toContain("Provide a PDF copy of the transcript at joining.");
+  expect(contents).toContain("Deadline · Needs review\nREQ-001 · Page 1:");
+  expect(contents).toContain("before 17:00 India Standard Time on 15 March 2027.");
+  expect(contents).not.toContain("Application-stage check:");
   await filter.uncheck();
   await expect(items).toHaveCount(3);
 
   await picker.setInputFiles("tests/fixtures/pdf/mixed.pdf");
-  await area.getByRole("button", { name: "Find candidate clauses" }).click();
+  await area.getByRole("button", { name: "Continue to requirements" }).click();
   await filter.check();
   await expect(area).toContainText("No clauses are currently classified as documents");
   await expect(area).toContainText("incomplete on pages 2");

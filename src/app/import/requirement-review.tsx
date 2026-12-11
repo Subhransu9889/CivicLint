@@ -1,6 +1,8 @@
 "use client";
 
 import { SaveReview, type SavedReview } from "./save-review";
+import { downloadText } from "@/lib/download-text";
+import { noticeChecklist } from "@/features/preflight-engine/saved-export";
 import { useState } from "react";
 import type { ParsedNotice } from "@/features/document-parser/intake";
 import {
@@ -276,11 +278,11 @@ export function RequirementReview({
       </p>
       {!batch ? (
         <button
-          className={button}
-          disabled={!notice.pages.some((p) => !p.issue && p.text.trim())}
+          type="button"
+          className="cta"
           onClick={() => setBatch(localDraft(notice))}
         >
-          {sample ? "Review sample proposals" : "Find candidate clauses"}
+          Continue to requirements
         </button>
       ) : (
         <>
@@ -331,6 +333,18 @@ export function RequirementReview({
               </p>
             )}
           </div>
+          {!initial && (
+            <button
+              type="button"
+              className={button}
+              onClick={() => downloadText(
+                `civiclint-notice-${notice.hash.slice(0, 12)}-checklist.txt`,
+                noticeChecklist(title, batch),
+              )}
+            >
+              Download notice checklist
+            </button>
+          )}
           <ol className="space-y-4">
             {(documentsOnly ? documents : batch.entries).map((entry) => (
               <RuleEditor

@@ -49,7 +49,7 @@ test("save, resume, isolate revisions and delete an owned review", async ({
   await page
     .getByLabel("Choose a public PDF")
     .setInputFiles("public/samples/riverbend.pdf");
-  await page.getByRole("button", { name: "Review sample proposals" }).click();
+  await page.getByRole("button", { name: "Continue to requirements" }).click();
   await page
     .getByRole("button", { name: "Confirm interpretation" })
     .first()
@@ -187,6 +187,8 @@ test("save, resume, isolate revisions and delete an owned review", async ({
     "civiclint-r2-checklist.txt",
   );
   expect(checklist).toContain("Awaiting requirement review");
+  expect(checklist).toContain("Deadline · Confirmed interpretation · application\nREQ-001 · Page 1:");
+  expect(checklist).toContain("before 17:00 India Standard Time on 15 March 2027.");
   expect(checklist).toContain("Page 2:");
   await page
     .getByLabel("Editable email draft")
@@ -308,7 +310,7 @@ test("save a source-confirmed submission instruction and use it in preflight", a
       mimeType: "application/pdf",
       buffer: pdf,
     });
-  await page.getByRole("button", { name: "Find candidate clauses" }).click();
+  await page.getByRole("button", { name: "Continue to requirements" }).click();
   const reviewedQuote = await page.getByRole("region", { name: "Requirement review" }).locator("blockquote").innerText();
   expect(reviewedQuote).toContain("Submit the application");
   expect(reviewedQuote).toContain("Northbank portal.");
@@ -344,11 +346,10 @@ test("prepare a confirmed saved document locally across reruns", async ({ page, 
   await account(page.request, new URL(baseURL!).origin);
   await page.goto("/import");
   await page.getByLabel("Choose a public PDF").setInputFiles("public/samples/riverbend.pdf");
-  await page.getByRole("button", { name: "Review sample proposals" }).click();
+  await page.getByRole("button", { name: "Continue to requirements" }).click();
   await page.getByRole("listitem").filter({ has: page.getByRole("heading", { name: /· document$/ }) }).getByRole("button", { name: "Confirm interpretation" }).click();
   await page.getByRole("button", { name: "Save review", exact: true }).click();
-  await page.getByRole("link", { name: "Open saved review" }).click();
-  await page.getByRole("link", { name: "Applicant facts and preflight" }).click();
+  await page.getByRole("link", { name: "Continue to applicant facts and preflight" }).click();
   await checkDocumentPreparation(page, true);
 });
 
@@ -365,7 +366,7 @@ test("prepare a custom document from confirmed source wording", async ({ page, b
   await page.getByLabel("Choose a public PDF").setInputFiles({
     name: "synthetic-certificate-notice.pdf", mimeType: "application/pdf", buffer: pdf,
   });
-  await page.getByRole("button", { name: "Find candidate clauses" }).click();
+  await page.getByRole("button", { name: "Continue to requirements" }).click();
   await page.getByRole("checkbox", { name: /Documents only/ }).check();
   await page.getByRole("button", { name: "Confirm document wording" }).click();
   await page.getByRole("button", { name: "Save review", exact: true }).click();

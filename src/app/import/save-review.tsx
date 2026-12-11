@@ -127,6 +127,11 @@ export function SaveReview({
         >
           {busy ? "Working…" : revision ? "Save changes" : "Save review"}
         </button>
+        {!initial && revision > 0 && id && savedBatch === batch && !conflict && (
+          <Link className="cta" href={`/applications/${id}/preflight`}>
+            Continue to applicant facts and preflight
+          </Link>
+        )}
         {(revision > 0 || conflict) && id && (
           <a className="underline" href={`/applications/${id}`}>
             Open saved review
