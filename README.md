@@ -51,6 +51,8 @@ For a custom document clause, compare the quote, stage and priority with the not
 
 Choose **Download notice checklist** during import review to keep a plain-text copy before signing in. It includes the PDF fingerprint, page quotations, confirmed application and joining items, clauses awaiting review, and source coverage warnings. The browser generates the file from your current review. For applicant-specific results, run preflight. Both the notice checklist and the saved application checklist also include recorded deadline and exception clauses with their original wording, page, review status and any unresolved interpretation. Check the wording to see which items apply to you.
 
+To prepare a file without an account, confirm its clause and expand **Prepare documents in this tab**. Select the file, record your manual review, and choose **Download notice checklist**. Filenames and manual reviews stay in this tab until downloaded. Editing a document clause clears its file selection. Replacing the notice or reloading clears all selections.
+
 ## Save and resume a review
 
 With accounts configured and the development database migrated, open **Import a notice**, start the requirement review and choose **Save review**. If you started as a guest, use the sign-in link in a new tab and return to the original tab. Saving sends the filename, extracted public source pages, source fingerprint, review proposals and revision history to your account. The original PDF stays on your device.

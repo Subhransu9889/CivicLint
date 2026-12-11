@@ -6,6 +6,7 @@ export function SourcePages({ notice }: { notice: ParsedNotice }) {
         <article
           key={page.number}
           id={`source-page-${page.number}`}
+          tabIndex={-1}
           className="rounded-lg border border-border bg-white p-5"
         >
           <h3 className="mb-3 font-semibold">Page {page.number}</h3>

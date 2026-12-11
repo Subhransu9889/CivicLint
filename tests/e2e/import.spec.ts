@@ -160,6 +160,15 @@ test("find and review document clauses before signing in", async ({ page }) => {
   await items.getByRole("button", { name: "Confirm interpretation" }).click();
   await expect(items).toContainText("Confirmed by you");
   await expect(items).not.toContainText("Proposed timing");
+  await area.getByText("Prepare documents in this tab", { exact: true }).click();
+  const prep = area.getByRole("region", { name: "Prepare your documents" });
+  await prep.getByLabel(/Choose a file/).setInputFiles({
+    name: "synthetic-import-copy.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-local-fixture"),
+  });
+  await expect(prep.getByRole("status")).toContainText("PDF header found");
+  await prep.getByLabel(/Your manual review/).selectOption("issue");
+  await prep.getByRole("link", { name: "Source page 2" }).click();
+  await expect(page.locator("#source-page-2")).toBeFocused();
   const pending = page.waitForEvent("download");
   await area.getByRole("button", { name: "Download notice checklist" }).click();
   const file = await pending;
@@ -176,6 +185,14 @@ test("find and review document clauses before signing in", async ({ page }) => {
   expect(contents).toContain("Deadline · Needs review\nREQ-001 · Page 1:");
   expect(contents).toContain("before 17:00 India Standard Time on 15 March 2027.");
   expect(contents).not.toContain("Application-stage check:");
+  expect(contents).toContain("Selected file: synthetic-import-copy.pdf. PDF header found");
+  expect(contents).toContain("Applicant review: I found an issue.");
+  await items.getByRole("button", { name: "Edit requirement" }).click();
+  await items.getByRole("button", { name: "Save correction" }).click();
+  await expect(area.getByText("Prepare documents in this tab", { exact: true })).toHaveCount(0);
+  await items.getByRole("button", { name: "Confirm interpretation" }).click();
+  await area.getByText("Prepare documents in this tab", { exact: true }).click();
+  await expect(prep.getByRole("status")).toHaveText("No file selected");
   await filter.uncheck();
   await expect(items).toHaveCount(3);
 

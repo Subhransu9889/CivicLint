@@ -105,3 +105,7 @@ Lint, typecheck, production build, 64 Vitest tests and all 32 Playwright cases p
 ### Import progression · 11 December 2026
 
 Lint, typecheck, the production build, 64 Vitest tests and all 32 Playwright cases passed. Desktop and emulated-mobile Chrome checks verified that the review button precedes the first extracted page, partial imports allow review, image-only imports open the replacement picker, and a newly saved review links directly to preflight. The browser suite used disposable local PostgreSQL.
+
+### Local file preparation during import · 11 December 2026
+
+Lint, typecheck, production build, 64 Vitest tests and all 32 Playwright cases passed. Desktop and emulated-mobile Chrome exercised signed-out file selection after confirmation, local PDF header feedback, a manual issue, same-tab keyboard focus at the cited page, and downloaded checklist contents. Correcting and reconfirming the clause cleared the previous file selection. The disposable PostgreSQL cluster stopped after the full regression run.

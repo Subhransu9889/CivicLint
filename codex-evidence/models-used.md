@@ -29,3 +29,5 @@
 11 December 2026 · Codex (GPT-6 family, exact identifier unknown) implemented and tested deadline and exception context in checklist exports. No runtime model calls.
 
 11 December 2026 · Codex (GPT-6 family, exact identifier unknown) implemented and tested import progression. No runtime model calls.
+
+11 December 2026 · Codex (GPT-6 family, exact identifier unknown) implemented and tested local file preparation during import. No runtime model calls.

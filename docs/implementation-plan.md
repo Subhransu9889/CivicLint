@@ -125,3 +125,7 @@ Include each recorded deadline and exception once after the document groups in i
 ### Next action after importing
 
 Put the requirement review before the page-by-page preview so the length of a notice cannot bury the next action. A readable or partially readable import offers Continue to requirements. An entirely unreadable import offers a replacement picker. A successfully saved import links directly to applicant facts and preflight while its review is current.
+
+### Local preparation during import
+
+Expose the existing local document picker once the imported review has a matched, confirmed document clause. Use same-page citations to retain the unsaved import. Append local preparation only to the browser download. Clear the affected selection on clause edits, including corrections later reverted to identical wording.

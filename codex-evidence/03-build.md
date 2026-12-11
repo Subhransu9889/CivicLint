@@ -91,3 +91,7 @@ Extended the shared checklist formatter so imported and saved notices retain dea
 ### Import progression · 11 December 2026
 
 Moved the review action above extracted page text, unified the action label for sample and custom notices, and provided an actionable empty-text state. Added direct navigation to preflight after an import review is saved.
+
+### Prepare files during import · 11 December 2026
+
+Connected the existing local preparation controls to the imported-notice checklist. Confirmed documents can be prepared without saving an application, and citations stay within the current tab. Corrections discard the affected file selection.

@@ -67,9 +67,10 @@ export function useDocumentPreparation(rules: Requirement[]) {
   return { documents, selections, select, recordReview, checklist };
 }
 
-export function DocumentPreparation({ preparation, source }: {
+export function DocumentPreparation({ preparation, source, samePage = false }: {
   preparation: ReturnType<typeof useDocumentPreparation>;
   source: (page: number) => string;
+  samePage?: boolean;
 }) {
   const { documents, selections, select, recordReview } = preparation;
   if (!documents.length) return null;
@@ -84,7 +85,7 @@ export function DocumentPreparation({ preparation, source }: {
           <fieldset key={id} className="min-w-0 space-y-2">
             <legend className="font-semibold">{id} · {severity} at {stage}</legend>
             <blockquote>{evidence.quote}</blockquote>
-            <a className="source-link" href={source(evidence.page)} target="_blank" rel="noreferrer">Source page {evidence.page} (opens in a new tab)</a>
+            <a className="source-link" href={source(evidence.page)} target={samePage ? undefined : "_blank"} rel={samePage ? undefined : "noreferrer"}>Source page {evidence.page}{!samePage && " (opens in a new tab)"}</a>
             <label className="block w-fit cursor-pointer rounded-md border border-border px-3 py-2 focus-within:outline-2">Choose a file for {id}
               <input type="file" className="sr-only" onChange={(event) => {
                 const file = event.currentTarget.files?.[0];

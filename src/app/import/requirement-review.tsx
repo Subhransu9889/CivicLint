@@ -1,6 +1,7 @@
 "use client";
 
 import { SaveReview, type SavedReview } from "./save-review";
+import { DocumentPreparation, useDocumentPreparation } from "@/components/workspace/document-preparation";
 import { downloadText } from "@/lib/download-text";
 import { noticeChecklist } from "@/features/preflight-engine/saved-export";
 import { useState } from "react";
@@ -263,6 +264,7 @@ export function RequirementReview({
   const [adding, setAdding] = useState<"document" | "submission" | null>(null);
   const [documentsOnly, setDocumentsOnly] = useState(false);
   const documents = batch?.entries.filter(({ current }) => current.category === "document") ?? [];
+  const preparation = useDocumentPreparation(documents.filter((entry) => entry.matched).map((entry) => entry.current));
   const sample = isCuratedSample(notice.hash);
   return (
     <section
@@ -333,13 +335,22 @@ export function RequirementReview({
               </p>
             )}
           </div>
+          {!initial && documentsOnly && documents.length > 0 && !preparation.documents.length && (
+            <p>Confirm a document clause against its source page to prepare a file in this tab.</p>
+          )}
+          {!initial && preparation.documents.length > 0 && (
+            <details className="space-y-3 rounded-xl border border-border bg-white p-4">
+              <summary className="cursor-pointer font-semibold">Prepare documents in this tab</summary>
+              <DocumentPreparation preparation={preparation} source={(page) => `#source-page-${page}`} samePage />
+            </details>
+          )}
           {!initial && (
             <button
               type="button"
               className={button}
               onClick={() => downloadText(
                 `civiclint-notice-${notice.hash.slice(0, 12)}-checklist.txt`,
-                noticeChecklist(title, batch),
+                noticeChecklist(title, batch) + preparation.checklist,
               )}
             >
               Download notice checklist
@@ -351,14 +362,15 @@ export function RequirementReview({
                 key={entry.current.id}
                 entry={entry}
                 notice={notice}
-                onChange={(next) =>
+                onChange={(next) => {
+                  if (entry.current.category === "document") void preparation.select(entry.current);
                   setBatch({
                     ...batch,
                     entries: batch.entries.map((e) =>
                       e.current.id === next.current.id ? next : e,
                     ),
-                  })
-                }
+                  });
+                }}
               />
             ))}
           </ol>

@@ -114,7 +114,7 @@ export function noticeChecklist(title: string, batch: ReviewBatch) {
     title.replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, " "),
     `Notice SHA-256: ${batch.noticeVersion}`,
     "Check the original notice for missing documents, conditions and exceptions.",
-    "Applicant facts and document contents have not been evaluated.",
+    "Applicant eligibility has not been evaluated.",
     ...coverageNotes(batch),
     ...documentLines(batch),
     "",
